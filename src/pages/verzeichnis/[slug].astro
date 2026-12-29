@@ -2,8 +2,10 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
 import { sichtbareEintraege, alleBranchen, alleOrte } from '../../lib/data';
-import { landName } from '../../data/site';
+import { landName, formatDatum } from '../../data/site';
+import { getBranchUi } from '../../data/branchUi';
 
 export async function getStaticPaths() {
   const all = await sichtbareEintraege();
@@ -16,6 +18,8 @@ const d = entry.data;
 const branchen = (await alleBranchen()).filter((b) => d.branchen.includes(b.id));
 const ort = (await alleOrte()).find((o) => o.id === d.ort);
 const ortData = ort?.data;
+const ui = getBranchUi(branchen[0]?.id ?? '');
+const hasBody = Boolean(entry.body && entry.body.trim().length > 0);
 
 const addressLines = [
   d.adresse?.strasse,
@@ -55,67 +59,88 @@ const jsonld = {
   active="verzeichnis"
   noindex={d.status !== 'aktiv'}
 >
-  <header class="border-b bg-card">
-    <div class="mx-auto max-w-6xl px-5 py-10 md:py-12">
+  <header class="border-b border-line bg-white">
+    <div class="mx-auto max-w-6xl px-5 py-9 md:py-12">
       <Breadcrumbs items={[{ href: '/', label: 'Start' }, { href: '/verzeichnis/', label: 'Verzeichnis' }, { label: d.name }]} />
-      <div class="mt-3 flex flex-wrap items-center gap-4">
-        {d.logo && <img src={d.logo} alt={`Logo von ${d.name}`} class="h-16 w-auto max-w-[12rem] rounded bg-white object-contain" loading="lazy" />}
-        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{d.name}</h1>
+      <div class="mt-5 flex flex-wrap items-center gap-5">
+        {d.logo ? (
+          <span class="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-sm">
+            <img src={d.logo} alt={`Logo von ${d.name}`} class="h-full w-full object-contain" />
+          </span>
+        ) : (
+          <span class={`grid h-20 w-20 shrink-0 place-items-center rounded-2xl ring-1 ${ui.tile}`}>
+            <Icon name={ui.icon} class="h-9 w-9" />
+          </span>
+        )}
+        <div class="min-w-0">
+          <h1 class="display break-words text-[1.9rem] sm:text-4xl">{d.name}</h1>
+          {d.kurztext && d.kurztext !== d.name && (
+            <p class="mt-2 max-w-2xl text-[1.05rem] text-muted">{d.kurztext}</p>
+          )}
+        </div>
       </div>
-      {d.kurztext && d.kurztext !== d.name && <p class="mt-3 max-w-3xl text-[1.08rem] text-muted">{d.kurztext}</p>}
-      <div class="mt-4 flex flex-wrap gap-2">
+      <div class="mt-5 flex flex-wrap gap-2">
         {branchen.map((b) => (
-          <a href={`/branchen/${b.id}/`} class="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent-dark hover:bg-accent hover:text-white">{b.data.name}</a>
+          <a href={`/branchen/${b.id}/`} class={`rounded-full px-3 py-1 text-sm font-medium ring-1 transition hover:opacity-80 ${getBranchUi(b.id).chip}`}>{b.data.name}</a>
         ))}
         {ort && (
-          <a href={`/orte/${ort.id}/`} class="rounded-full border border-line px-3 py-1 text-sm font-medium hover:border-accent hover:text-accent-dark">{ortData?.name}</a>
+          <a href={`/orte/${ort.id}/`} class="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-sm font-medium transition hover:border-accent hover:text-accent-dark">
+            <Icon name="pin" class="h-3.5 w-3.5 text-accent" />{ortData?.name}
+          </a>
         )}
+        {d.tags.map((t) => (
+          <span class="rounded-full border border-line bg-white px-3 py-1 text-sm text-muted">#{t}</span>
+        ))}
       </div>
     </div>
   </header>
 
-  <section class="mx-auto grid max-w-6xl gap-10 px-5 py-10 md:grid-cols-[1fr_20rem] md:py-14">
-    <div>
-      {entry.body && entry.body.trim().length > 0 && (
+  <section class:list={['mx-auto max-w-6xl px-5 py-10 md:py-14', hasBody && 'grid gap-10 md:grid-cols-[1fr_21rem]']}>
+    {hasBody && (
+      <div>
         <div class="prose-srw max-w-3xl">
           <Content />
         </div>
-      )}
-      {d.tags.length > 0 && (
-        <p class="mt-6 flex flex-wrap gap-2 text-xs text-muted">
-          {d.tags.map((t) => <span class="rounded-full border border-line px-2.5 py-0.5">#{t}</span>)}
-        </p>
-      )}
-    </div>
+      </div>
+    )}
 
-    <aside class="space-y-6">
+    <aside class:list={['space-y-5', !hasBody && 'max-w-2xl']}>
       {(addressLines.length > 0 || d.telefon || d.email || d.website) && (
-        <div class="card p-5">
+        <div class="card p-5 shadow-[0_16px_40px_-28px_rgba(11,18,32,0.45)]">
           <h2 class="kicker">Kontakt</h2>
           {addressLines.length > 0 && (
             <address class="mt-3 not-italic leading-relaxed">
               {addressLines.map((l) => <span class="block">{l}</span>)}
             </address>
           )}
-          <dl class="mt-4 space-y-2 text-[0.95rem]">
+          <ul class="mt-4 space-y-2.5 text-[0.95rem]">
             {d.telefon && (
-              <div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Telefon</dt>
-                <dd><a class="text-accent-dark hover:underline" href={`tel:${d.telefon.replace(/[^\d+]/g, '')}`}>{d.telefon}</a></dd></div>
+              <li>
+                <a class="flex items-center gap-2.5 text-accent-dark hover:underline" href={`tel:${d.telefon.replace(/[^\d+]/g, '')}`}>
+                  <Icon name="phone" class="h-4 w-4 shrink-0 text-accent" />{d.telefon}
+                </a>
+              </li>
             )}
             {d.email && (
-              <div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">E-Mail</dt>
-                <dd><a class="text-accent-dark hover:underline" href={`mailto:${d.email}`}>{d.email}</a></dd></div>
+              <li>
+                <a class="flex items-center gap-2.5 break-all text-accent-dark hover:underline" href={`mailto:${d.email}`}>
+                  <Icon name="mail" class="h-4 w-4 shrink-0 text-accent" />{d.email}
+                </a>
+              </li>
             )}
-            {d.website && (
-              <div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Website</dt>
-                <dd><a class="aussen text-accent-dark hover:underline break-all" href={d.website} target="_blank" rel="noopener">{d.website.replace(/^https?:\/\//, '')}</a></dd></div>
-            )}
-          </dl>
+          </ul>
+          {d.website && (
+            <a class="aussen btn btn-accent mt-4 w-full" href={d.website} target="_blank" rel="noopener">
+              Website öffnen <Icon name="arrow-up-right" class="h-4 w-4" />
+            </a>
+          )}
         </div>
       )}
       <div class="text-sm text-muted">
-        <p>Stand: {d.stand}</p>
-        <p class="mt-2"><a class="text-accent-dark hover:underline" href="/verzeichnis/">← Alle Einträge</a></p>
+        <p>Stand: {formatDatum(d.stand)}</p>
+        <p class="mt-2">
+          <a class="font-semibold text-accent-dark hover:underline" href="/verzeichnis/">← Alle Einträge</a>
+        </p>
       </div>
     </aside>
   </section>

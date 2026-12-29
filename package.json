@@ -2,7 +2,9 @@
   "name": "schaureinweb-website",
   "type": "module",
   "version": "0.1.0",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -10,6 +12,7 @@
     "import": "node scripts/import-wp.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
     "@fontsource-variable/inter": "^6.0.1",
     "@tailwindcss/vite": "4.2.2",
     "astro": "6.1.4",

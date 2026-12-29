@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f8fc;
-  --color-paper-2: #eef2f9;
+  --color-paper: #f5f7fb;
+  --color-paper-2: #eaeff8;
   --color-card: #ffffff;
-  --color-ink: #101828;
-  --color-muted: #5a6475;
-  --color-line: #dde3ee;
+  --color-ink: #0b1220;
+  --color-ink-2: #1e293b;
+  --color-muted: #55627a;
+  --color-line: #e1e8f3;
   --color-accent: #2563eb;
   --color-accent-dark: #1d4ed8;
   --color-accent-soft: #e8f0fe;
+  --color-navy: #0a1a3a;
+  --color-navy-2: #123063;
 
   --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Inter Variable", system-ui, sans-serif;
 }
 
 @layer base {
@@ -41,20 +45,33 @@
 }
 
 @layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.03;
+  }
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+  }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.5rem;
-    padding: 0.7rem 1.1rem;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1.15rem;
     font-size: 0.98rem;
     font-weight: 600;
     line-height: 1.2;
     border: 1px solid var(--color-line);
     background: var(--color-card);
     color: var(--color-ink);
-    transition: background-color 150ms, color 150ms, border-color 150ms;
+    transition: background-color 150ms, color 150ms, border-color 150ms, box-shadow 150ms;
   }
   .btn:hover {
     border-color: var(--color-accent);
@@ -73,14 +90,14 @@
   .card {
     background: var(--color-card);
     border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
+    border-radius: 1rem;
   }
-  .kicker {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-accent-dark);
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 40% 20%, #000 0%, transparent 72%);
   }
   .consent {
     position: fixed;

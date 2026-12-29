@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import EntryCard from '../../components/EntryCard.astro';
+import Icon from '../../components/Icon.astro';
 import { aktiveEintraege, alleBranchen, alleOrte } from '../../lib/data';
 
 const eintraege = await aktiveEintraege();
@@ -20,12 +21,15 @@ const suchText = (e: (typeof eintraege)[number]) =>
 ---
 <Base title="Verzeichnis – SchaureinWeb" description="Alle Einträge im Verzeichnis von SchaureinWeb." active="verzeichnis">
   <PageHeader kicker="Verzeichnis" title="Alle Einträge" lead={`${eintraege.length} Anbieter nach Name sortiert. Suche nach Name, Branche oder Ort.`}>
-    <div class="mt-6 max-w-xl">
+    <div class="relative mt-6 max-w-xl">
+      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted">
+        <Icon name="search" class="h-5 w-5" />
+      </span>
       <label for="suche" class="sr-only">Einträge durchsuchen</label>
       <input
         id="suche" type="search" autocomplete="off"
         placeholder="Name, Branche oder Ort …"
-        class="w-full rounded-lg border border-line bg-white px-4 py-3 text-base"
+        class="w-full rounded-2xl border border-line bg-white py-3.5 pl-11 pr-4 text-base shadow-sm"
       >
       <p id="such-info" class="mt-2 text-sm text-muted" role="status" aria-live="polite"></p>
     </div>
@@ -39,7 +43,10 @@ const suchText = (e: (typeof eintraege)[number]) =>
       ))}
     </div>
     <p id="leer" class="mt-6 text-muted" hidden>Kein Eintrag passt zu deiner Suche.</p>
-    <p class="mt-8 text-sm text-muted">Tipp: <a class="text-accent-dark hover:underline" href="/branchen/">nach Branchen</a> oder <a class="text-accent-dark hover:underline" href="/orte/">nach Orten</a> stöbern.</p>
+    <p class="mt-10 text-sm text-muted">
+      Tipp: <a class="font-semibold text-accent-dark hover:underline" href="/branchen/">nach Branchen</a> oder
+      <a class="font-semibold text-accent-dark hover:underline" href="/orte/">nach Orten</a> stöbern.
+    </p>
   </section>
   <script>
     const input = document.getElementById('suche') as HTMLInputElement | null;

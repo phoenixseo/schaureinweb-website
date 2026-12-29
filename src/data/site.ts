@@ -49,3 +49,9 @@ export const laender: Record<string, string> = {
 export function landName(code: string): string {
   return laender[code] ?? code;
 }
+
+/** 2026-12-29 -> 29.12.2026 */
+export function formatDatum(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${d}.${m}.${y}`;
+}

@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
 import { aktiveEintraege, alleBranchen } from '../../lib/data';
+import { getBranchUi } from '../../data/branchUi';
 
 const eintraege = await aktiveEintraege();
 const branchen = await alleBranchen();
@@ -13,15 +15,24 @@ const list = branchen.filter((b) => (count.get(b.id) ?? 0) > 0);
   <PageHeader kicker="Verzeichnis" title="Branchen" lead="Sechs Bereiche, in denen du Anbieter findest – von Gastronomie bis Handwerk." />
   <section class="mx-auto max-w-6xl px-5 py-10 md:py-14">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {list.map((b) => (
-        <a href={`/branchen/${b.id}/`} class="card p-5 transition hover:border-accent">
-          <span class="block text-lg font-semibold">{b.data.name}</span>
-          {b.data.beschreibung && <span class="mt-1 block text-sm text-muted">{b.data.beschreibung}</span>}
-          <span class="mt-3 block text-sm font-medium text-accent-dark">
-            {count.get(b.id)} {count.get(b.id) === 1 ? 'Eintrag' : 'Einträge'} →
-          </span>
-        </a>
-      ))}
+      {list.map((b) => {
+        const ui = getBranchUi(b.id);
+        return (
+          <a href={`/branchen/${b.id}/`} class="card group p-5 transition duration-150 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_12px_30px_-16px_rgba(37,99,235,0.45)]">
+            <span class="flex items-start justify-between gap-3">
+              <span class={`grid h-11 w-11 place-items-center rounded-xl ring-1 ${ui.tile}`}>
+                <Icon name={ui.icon} class="h-5 w-5" />
+              </span>
+              <span class="text-sm font-semibold text-muted">{count.get(b.id)} {count.get(b.id) === 1 ? 'Eintrag' : 'Einträge'}</span>
+            </span>
+            <span class="mt-4 block text-lg font-bold">{b.data.name}</span>
+            {b.data.beschreibung && <span class="mt-1 block text-sm text-muted">{b.data.beschreibung}</span>}
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-dark">
+              Ansehen <Icon name="arrow" class="h-4 w-4 transition group-hover:translate-x-0.5" />
+            </span>
+          </a>
+        );
+      })}
     </div>
   </section>
 </Base>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import EntryCard from '../../components/EntryCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
 import { aktiveEintraege, alleOrte } from '../../lib/data';
 import { landName } from '../../data/site';
 
@@ -23,18 +24,28 @@ const regionText = [ort.data.region, landName(ort.data.land)].filter(Boolean).jo
   description={`Anbieter in ${ort.data.name}: ${eintraege.length} Einträge im Verzeichnis von SchaureinWeb.`}
   active="orte"
 >
-  <header class="border-b bg-card">
+  <header class="border-b border-line bg-white">
     <div class="mx-auto max-w-6xl px-5 py-10 md:py-14">
       <Breadcrumbs items={[{ href: '/', label: 'Start' }, { href: '/orte/', label: 'Orte' }, { label: ort.data.name }]} />
-      <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{ort.data.name}</h1>
-      <p class="mt-2 text-sm text-muted">{regionText}</p>
-      <p class="mt-3 text-sm text-muted">{eintraege.length} {eintraege.length === 1 ? 'Eintrag' : 'Einträge'}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent-dark ring-1 ring-blue-200">
+          <Icon name="pin" class="h-7 w-7" />
+        </span>
+        <div>
+          <h1 class="display text-[2rem] sm:text-4xl">{ort.data.name}</h1>
+          <p class="mt-1 text-sm text-muted">{regionText} · {eintraege.length} {eintraege.length === 1 ? 'Eintrag' : 'Einträge'}</p>
+        </div>
+      </div>
     </div>
   </header>
   <section class="mx-auto max-w-6xl px-5 py-10 md:py-14">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {eintraege.map((e) => <EntryCard entry={e} />)}
     </div>
-    <p class="mt-8 text-sm"><a class="text-accent-dark hover:underline" href="/orte/">← Alle Orte</a></p>
+    <p class="mt-10 text-sm">
+      <a class="inline-flex items-center gap-1 font-semibold text-accent-dark hover:underline" href="/orte/">
+        <span aria-hidden="true">←</span> Alle Orte
+      </a>
+    </p>
   </section>
 </Base>
