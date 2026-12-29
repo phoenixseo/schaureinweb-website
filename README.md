@@ -29,5 +29,5 @@ npm run dev
 
 ## Status
 
-Phase 1 (Gerüst), 2 (Content-Abgleich) und 3 (Redirects, Sitemap, GA4-Gate) fertig. Offen: GSC-Verify
-(Token von Frank), Phase 4: Go-live (Apps-Ordner bleibt, rsync mit `--exclude 'apps.schaureinweb.de/'` — siehe Konzept §9).
+Live seit 29.12.2026 (Repo `phoenixseo/schaureinweb-website`, Deploy per Push auf `main`).
+Offen: Hostinger-Cache leeren, GSC-Verify-Token.

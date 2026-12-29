@@ -58,7 +58,14 @@ GA4 `G-NYXW3KNPK8` mit Consent-Gate (`srw-analytics`) und `outbound_click` auf `
 `node scripts/gate-check.mjs` prüft dist (50 Seiten, 0 Fehler). GSC-Verify braucht noch den Meta-Token von
 Frank (in die GSC-Property eintragen).
 
+## Stand Phase 4 (29.12.2026)
+
+Live deployed: Repo `phoenixseo/schaureinweb-website`, Workflow `.github/workflows/deploy.yml`
+(rsync `--delete` mit `--exclude apps.schaureinweb.de/ --exclude 'default.php*' --exclude '.private/'`),
+Run `52557771200` success. apps.schaureinweb.de liefert 200, WordPress-Dateien sind weg. Der
+Hostinger-Cache (LiteSpeed/hCDN) liefert für einige alte URLs noch die WP-Seite (age 13 h) — Frank
+leert in hPanel; mit `?nc=<random>` ist alles korrekt.
+
 ## Offen
 
-Phase 4 (Deploy: GitHub-Repo, Action mit rsync --delete --exclude apps.schaureinweb.de/, Gate, Cache,
-Live-Check). GSC: Token von Frank, dann Meta-Tag in Base.astro + Sitemap einreichen.
+Cache in hPanel leeren · GSC-Verify: Token von Frank, dann Meta-Tag in Base.astro + Sitemap einreichen.
