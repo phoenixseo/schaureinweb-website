@@ -75,7 +75,7 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -p $SSH_PORT" \
             dist/ "$SSH_USER@$HOST:$TARGET"
 
-      - name: 🛡️ Gate: Apps-Ordner unberuehrt, WordPress weg
+      - name: "🛡️ Gate: Apps-Ordner unberuehrt, WordPress weg"
         run: |
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -p "$SSH_PORT" "$SSH_USER@$HOST" "
             test -f '$APPS/index.php' && test -f '$APPS/_config.php' && echo 'Apps-Dateien ok' &&
