@@ -68,4 +68,7 @@ leert in hPanel; mit `?nc=<random>` ist alles korrekt.
 
 ## Offen
 
-Cache in hPanel leeren · GSC-Verify: Token von Frank, dann Meta-Tag in Base.astro + Sitemap einreichen.
+Hostinger-Cache leeren (Startseite und /verzeichnis/phoenixseo/ liefern noch Alt-WP, Stand 29.12.2026
+18:00) · Sitemap in GSC einreichen: https://schaureinweb.de/sitemap-index.xml (GSC-Property ist seit
+29.12.2026 über die Domain verifiziert, Frank). MeasureScale-Submit nicht möglich: Property `paused`
+(Plan-Limit) bzw. `sc-domain:schaureinweb.de` nicht verbunden.
