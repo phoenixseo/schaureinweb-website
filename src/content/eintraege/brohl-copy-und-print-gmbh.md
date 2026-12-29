@@ -1,5 +1,4 @@
 ---
-name: "Brohl Copy und Print GmbH"
 branchen: ["handwerk-industrie"]
 ort: "kaiserslautern"
 adresse:
@@ -7,10 +6,12 @@ adresse:
   plz: "67659"
 lat: 49.4455211
 lng: 7.7633286
-website: "https://phoenixseo.de/elysion/brohl-copy-print-gmbh"
 status: "aktiv"
-kurztext: "Brohl Copy und Print GmbH"
 stand: "2026-12-29"
+name: "Brohl Digital + Druck"
+kurztext: "Digitaldruck und Copyshop in Kaiserslautern: drucken, plotten, binden und konfektionieren – auch über den Onlineshop."
+telefon: "0631 3703105"
+email: "kontakt@brohl.com"
+website: "https://www.brohl.com/"
 ---
-
 

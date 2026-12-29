@@ -9,8 +9,9 @@ lat: 48.413007
 lng: 13.3279203
 website: "https://common-smartcard.org/"
 status: "aktiv"
-kurztext: "Common Smartcard e.V. ist ein Verein zur Förderung einheitlicher Standards, speziell Datenstrukturen, bei RFID-Applikationen."
 stand: "2026-12-29"
+kurztext: "Verein zur Förderung einheitlicher Datenstrukturen bei RFID-Karten (openCashfile) mit Sitz in Pocking."
+email: "info@common-smartcard.org"
 ---
 
 Common Smartcard e.V. ist ein Verein zur Förderung einheitlicher Standards, speziell Datenstrukturen, bei RFID-Applikationen. Die innovative Kartenstruktur openCashfile ermöglicht es allen Kartenherstellern, Kartenleserherstellern, Kassenherstellern, Automatenherstellern sowie Softwareentwicklern auf derselben Datenbasis zu arbeiten.

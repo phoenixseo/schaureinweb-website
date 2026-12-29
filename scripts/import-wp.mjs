@@ -8,11 +8,22 @@
  *
  * Aufruf: npm run import
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// Nach Phase 2 (29.12.2026) ist src/content die Quelle. Der Import ueberschreibt die
+// Handpruefung -> nur noch mit --force (oder wenn der Ordner leer ist).
+if (!process.argv.includes('--force') && existsSync(join(root, 'src', 'content', 'eintraege'))) {
+  const existing = readdirSync(join(root, 'src', 'content', 'eintraege'));
+  if (existing.length > 0) {
+    console.error('Abbruch: src/content ist bereits befuellt und ab 29.12.2026 die Quelle.');
+    console.error('Der Import wuerde die 23/23-Handpruefung ueberschreiben. Nur mit --force: npm run import -- --force');
+    process.exit(1);
+  }
+}
 const api = join(root, 'original', 'api');
 const contentDir = join(root, 'src', 'content');
 

@@ -41,7 +41,10 @@ Raster abgestimmt 29.12.2026: 6 Sammelbranchen (§12) · „Eintrag vorschlagen�
 
 ## Stand
 
-Phase 1 (Gerüst + Datenmodell) gebaut, Commit `b5fa559`. `npm run import` erzeugt aus
+Phase 1 (Gerüst + Datenmodell) und Phase 2 (Content-Abgleich) gebaut. Phase 2 ist in
+`docs/abgleich-2026-12-29.md` dokumentiert (22/23 Adressen gegen Kunden-Websites geprüft; Freddys
+`status: entwurf`; 4 Logos in `public/logos/`; Umzug Mega Aktiv → Ratzeburg).
+Phase 1, Commit `b5fa559`. `npm run import` erzeugt aus
 `original/api/listings.json` die Content-Dateien (23 Einträge, 6 Branchen, 13 Orte);
 `npm run build` baut 50 Seiten. Danach sind `src/content/**` die Quelle.
 Astro-6-Seiten in `src/pages/`: Start, `/verzeichnis/` (Suche per JS), `/verzeichnis/<slug>/`,
@@ -50,5 +53,5 @@ Astro-6-Seiten in `src/pages/`: Start, `/verzeichnis/` (Suche per JS), `/verzeic
 
 ## Offen
 
-Phase 2 (Content: Adressen 23/23 prüfen, Kurztexte, Logos) · Phase 3 (Redirects, Sitemap, GSC, GA4-Gate) ·
-Phase 4 (Deploy). GA4-Mess-ID des neuen Streams kommt von Frank.
+Phase 3 (Redirects, Sitemap, GSC, GA4-Gate) · Phase 4 (Deploy). GA4-Mess-ID des neuen Streams kommt von
+Frank. Entscheidung zu Freddys Gartenbedarf (Website 404, derzeit `status: entwurf` → nicht gelistet).

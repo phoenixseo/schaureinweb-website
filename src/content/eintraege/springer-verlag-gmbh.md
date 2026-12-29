@@ -9,8 +9,8 @@ lat: 49.4246503
 lng: 8.656455
 website: "https://www.springer.com/de/ueber-springer"
 status: "aktiv"
-kurztext: "Springer ist ein weltweit führender Wissenschaftsverlag, der Forschern an Universitäten, Forschungseinrichtungen und Unternehmen innovative Produkte und …"
 stand: "2026-12-29"
+kurztext: "Wissenschaftsverlag in Heidelberg – Bücher, Zeitschriften und Datenbanken für Forschung und Lehre."
 ---
 
 Springer ist ein weltweit führender Wissenschaftsverlag, der Forschern an Universitäten, Forschungseinrichtungen und Unternehmen innovative Produkte und Services aus einem breiten Spektrum an qualitativ hochwertigen Inhalten anbietet.
