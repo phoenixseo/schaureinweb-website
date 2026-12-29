@@ -1,0 +1,114 @@
+name: 🚀 Deploy schaureinweb.de to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-schaureinweb-de
+  cancel-in-progress: true
+
+env:
+  HOST: 46.202.157.162
+  SSH_PORT: 65002
+  SSH_USER: u206548916
+  TARGET: /home/u206548916/domains/schaureinweb.de/public_html/
+  APPS: /home/u206548916/domains/schaureinweb.de/public_html/apps.schaureinweb.de
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🚚 Checkout
+        uses: actions/checkout@v5
+
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🏗️ Build Astro project
+        run: npm run build
+
+      - name: 🔎 Check the build is complete
+        run: |
+          pages=$(find dist -name 'index.html' | wc -l)
+          echo "html pages: $pages"
+          test "$pages" -ge 50 || { echo "FAIL: expected at least 50 pages"; exit 1; }
+          for f in dist/index.html dist/verzeichnis/index.html dist/branchen/index.html dist/orte/index.html \
+                   dist/apps/index.html dist/impressum/index.html dist/datenschutz/index.html \
+                   dist/404.html dist/sitemap-index.xml dist/sitemap-0.xml dist/robots.txt dist/.htaccess dist/index.json; do
+            test -f "$f" || { echo "FAIL: missing $f"; exit 1; }
+          done
+          n=$(node -e "console.log(JSON.parse(require('fs').readFileSync('dist/index.json','utf8')).length)")
+          echo "aktive Eintraege: $n"
+          test "$n" -eq 23 || { echo "FAIL: expected 23 active entries"; exit 1; }
+          echo "Build complete."
+
+      - name: 🔎 Check analytics gate and sitemap
+        run: node scripts/gate-check.mjs
+
+      - name: 🔑 Install deploy key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o ConnectTimeout=15 -p "$SSH_PORT" "$SSH_USER@$HOST" "echo SSH OK"
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -p "$SSH_PORT" "$SSH_USER@$HOST" \
+            "test -f '$APPS/index.php' && echo 'Apps-Ordner da' || { echo 'FAIL: Apps-Ordner fehlt'; exit 1; }"
+
+      - name: 📂 Upload build (Apps-Ordner ausgenommen)
+        run: |
+          rsync -az --delete \
+            --exclude 'apps.schaureinweb.de/' \
+            --exclude 'default.php*' \
+            --exclude '.private/' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -p $SSH_PORT" \
+            dist/ "$SSH_USER@$HOST:$TARGET"
+
+      - name: 🛡️ Gate: Apps-Ordner unberuehrt, WordPress weg
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -p "$SSH_PORT" "$SSH_USER@$HOST" "
+            test -f '$APPS/index.php' && test -f '$APPS/_config.php' && echo 'Apps-Dateien ok' &&
+            test ! -f '$TARGET/wp-config.php' && test ! -d '$TARGET/wp-admin' && echo 'WordPress-Dateien weg' &&
+            test -f '$TARGET/.htaccess' && echo '.htaccess da'
+          "
+          code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://apps.schaureinweb.de/?nc=$RANDOM")
+          echo "apps.schaureinweb.de: $code"
+          test "$code" = "200"
+
+      - name: ✅ Live check (mit Cache-Umgehung)
+        run: |
+          fail=0
+          for p in / /verzeichnis/ /branchen/ /orte/ /apps/ /impressum/ /datenschutz/ \
+                   /verzeichnis/phoenixseo/ /branchen/gastronomie-lebensmittel/ /orte/hamburg/ \
+                   /sitemap-index.xml /sitemap-0.xml /robots.txt /index.json; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://schaureinweb.de${p}?nc=$RANDOM")
+            echo "$code $p"
+            [ "$code" = "200" ] || fail=1
+          done
+          for p in /all-listings/ /location/ /kategorie/ /kat/dienstleistungen-b2b/ /kat/auto-verkehr/ \
+                   /single-location/hamburg/ /single-location/bayern/ /datenschutzerklaerung/ /blog/ \
+                   /google-my-business/ /page/2/ /checkout/ /single-tag/seo/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://schaureinweb.de${p}?nc=$RANDOM")
+            echo "$code $p (erwartet 301)"
+            [ "$code" = "301" ] || fail=1
+          done
+          for p in /wp-login.php /wp-json/wp/v2/pages; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://schaureinweb.de${p}?nc=$RANDOM")
+            echo "$code $p (erwartet 404)"
+            [ "$code" = "404" ] || fail=1
+          done
+          title=$(curl -s -m 20 "https://schaureinweb.de/?nc=$RANDOM" | grep -o '<title>[^<]*' | head -1)
+          echo "title: $title"
+          echo "$title" | grep -q 'SchaureinWeb' || fail=1
+          exit $fail
