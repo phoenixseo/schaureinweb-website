@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { aktiveEintraege, alleBranchen, alleOrte } from '../../lib/data';
+
+const eintraege = await aktiveEintraege();
+const branchen = await alleBranchen();
+const orte = await alleOrte();
+const bName = new Map(branchen.map((b) => [b.id, b.data.name]));
+const oName = new Map(orte.map((o) => [o.id, o.data.name]));
+const suchText = (e: (typeof eintraege)[number]) =>
+  [
+    e.data.name,
+    oName.get(e.data.ort) ?? '',
+    ...e.data.branchen.map((b) => bName.get(b) ?? ''),
+    e.data.kurztext,
+    ...e.data.tags,
+  ].join(' ').toLowerCase();
+---
+<Base title="Verzeichnis – SchaureinWeb" description="Alle Einträge im Verzeichnis von SchaureinWeb." active="verzeichnis">
+  <PageHeader kicker="Verzeichnis" title="Alle Einträge" lead={`${eintraege.length} Anbieter nach Name sortiert. Suche nach Name, Branche oder Ort.`}>
+    <div class="mt-6 max-w-xl">
+      <label for="suche" class="sr-only">Einträge durchsuchen</label>
+      <input
+        id="suche" type="search" autocomplete="off"
+        placeholder="Name, Branche oder Ort …"
+        class="w-full rounded-lg border border-line bg-white px-4 py-3 text-base"
+      >
+      <p id="such-info" class="mt-2 text-sm text-muted" role="status" aria-live="polite"></p>
+    </div>
+  </PageHeader>
+  <section class="mx-auto max-w-6xl px-5 py-10 md:py-14">
+    <div id="liste" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {eintraege.map((e) => (
+        <div data-such-item data-such={suchText(e)}>
+          <EntryCard entry={e} />
+        </div>
+      ))}
+    </div>
+    <p id="leer" class="mt-6 text-muted" hidden>Kein Eintrag passt zu deiner Suche.</p>
+    <p class="mt-8 text-sm text-muted">Tipp: <a class="text-accent-dark hover:underline" href="/branchen/">nach Branchen</a> oder <a class="text-accent-dark hover:underline" href="/orte/">nach Orten</a> stöbern.</p>
+  </section>
+  <script>
+    const input = document.getElementById('suche') as HTMLInputElement | null;
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-such-item]'));
+    const info = document.getElementById('such-info');
+    const leer = document.getElementById('leer');
+    function apply(q: string) {
+      const norm = q.trim().toLowerCase();
+      let shown = 0;
+      for (const el of items) {
+        const hit = !norm || (el.getAttribute('data-such') ?? '').includes(norm);
+        el.hidden = !hit;
+        if (hit) shown++;
+      }
+      if (info) info.textContent = norm ? shown + ' von ' + items.length + ' Einträgen' : '';
+      if (leer) leer.hidden = shown !== 0;
+    }
+    if (input) {
+      const q0 = new URLSearchParams(location.search).get('q') ?? '';
+      if (q0) {
+        input.value = q0;
+        apply(q0);
+      }
+      input.addEventListener('input', () => apply(input.value));
+    }
+  </script>
+</Base>

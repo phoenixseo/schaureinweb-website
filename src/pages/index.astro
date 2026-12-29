@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryCard from '../components/EntryCard.astro';
+import { aktiveEintraege, alleBranchen, alleOrte } from '../lib/data';
+import { apps, appBase } from '../data/site';
+
+const eintraege = await aktiveEintraege();
+const branchen = await alleBranchen();
+const orte = await alleOrte();
+
+const bCount = new Map<string, number>();
+const oCount = new Map<string, number>();
+for (const e of eintraege) {
+  for (const b of e.data.branchen) bCount.set(b, (bCount.get(b) ?? 0) + 1);
+  oCount.set(e.data.ort, (oCount.get(e.data.ort) ?? 0) + 1);
+}
+const bList = branchen.filter((b) => (bCount.get(b.id) ?? 0) > 0);
+const oList = orte.filter((o) => (oCount.get(o.id) ?? 0) > 0);
+const topApps = apps.slice(0, 4);
+const teaser = eintraege.slice(0, 6);
+---
+<Base active="home">
+  <section class="border-b bg-card">
+    <div class="mx-auto max-w-6xl px-5 pb-12 pt-12 md:pb-16 md:pt-20">
+      <p class="kicker">Verzeichnis · Branchen · Orte</p>
+      <h1 class="mt-3 max-w-3xl text-[2.1rem] font-extrabold leading-tight tracking-tight sm:text-5xl">
+        Firmen und Dienstleister – sortiert nach Branche und Ort.
+      </h1>
+      <p class="mt-4 max-w-2xl text-[1.1rem] text-muted">
+        SchaureinWeb sammelt Anbieter aus Handwerk, Gastronomie, Handel und Dienstleistung – und hat
+        praktische Web-Tools gleich daneben.
+      </p>
+
+      <form action="/verzeichnis/" method="get" role="search" class="mt-7 flex max-w-2xl flex-col gap-2 sm:flex-row">
+        <label for="q" class="sr-only">Was suchst du?</label>
+        <input
+          id="q" name="q" type="search"
+          placeholder="Was suchst du? z. B. Catering, Umzug, Holzbau"
+          class="w-full rounded-lg border border-line bg-white px-4 py-3 text-base"
+        >
+        <button type="submit" class="btn btn-accent shrink-0">Suchen</button>
+      </form>
+
+      <p class="mt-4 text-sm text-muted">
+        {eintraege.length} Einträge · {bList.length} Branchen · {oList.length} Orte
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="kicker">Branchen</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Wonach suchst du?</h2>
+      </div>
+      <a href="/branchen/" class="text-sm font-medium text-accent-dark hover:underline">Alle Branchen →</a>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {bList.map((b) => (
+        <a href={`/branchen/${b.id}/`} class="card p-5 transition hover:border-accent">
+          <span class="block text-lg font-semibold">{b.data.name}</span>
+          {b.data.beschreibung && <span class="mt-1 block text-sm text-muted">{b.data.beschreibung}</span>}
+          <span class="mt-3 block text-sm font-medium text-accent-dark">{bCount.get(b.id)} {bCount.get(b.id) === 1 ? 'Eintrag' : 'Einträge'} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y bg-paper-2">
+    <div class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="kicker">Orte</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Wo suchst du?</h2>
+        </div>
+        <a href="/orte/" class="text-sm font-medium text-accent-dark hover:underline">Alle Orte →</a>
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-2">
+        {oList.map((o) => (
+          <li>
+            <a href={`/orte/${o.id}/`} class="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-1.5 text-sm font-medium hover:border-accent hover:text-accent-dark">
+              {o.data.name} <span class="text-muted">{oCount.get(o.id)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="kicker">Verzeichnis</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Aus dem Verzeichnis</h2>
+      </div>
+      <a href="/verzeichnis/" class="text-sm font-medium text-accent-dark hover:underline">Alle {eintraege.length} Einträge →</a>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {teaser.map((e) => <EntryCard entry={e} />)}
+    </div>
+  </section>
+
+  <section class="border-t bg-card">
+    <div class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="kicker">Web-Apps</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Kleine Helfer für den Alltag</h2>
+        </div>
+        <a href="/apps/" class="text-sm font-medium text-accent-dark hover:underline">Alle {apps.length} Apps →</a>
+      </div>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {topApps.map((a) => (
+          <a href={`${appBase}${a.slug}/`} class="card p-5 transition hover:border-accent">
+            <span class="text-2xl" aria-hidden="true">{a.icon}</span>
+            <span class="mt-2 block font-semibold">{a.name}</span>
+            <span class="mt-1 block text-sm text-muted">{a.text}</span>
+            <span class="mt-3 block text-sm font-medium text-accent-dark">App öffnen →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

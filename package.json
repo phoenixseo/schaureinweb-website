@@ -1,0 +1,18 @@
+{
+  "name": "schaureinweb-website",
+  "type": "module",
+  "version": "0.1.0",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "import": "node scripts/import-wp.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@tailwindcss/vite": "4.2.2",
+    "astro": "6.1.4",
+    "tailwindcss": "4.2.2"
+  }
+}

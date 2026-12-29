@@ -1,0 +1,120 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { sichtbareEintraege, alleBranchen, alleOrte } from '../../lib/data';
+import { landName } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = await sichtbareEintraege();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const branchen = (await alleBranchen()).filter((b) => d.branchen.includes(b.id));
+const ort = (await alleOrte()).find((o) => o.id === d.ort);
+const ortData = ort?.data;
+
+const addressLines = [
+  d.adresse?.strasse,
+  d.adresse?.zusatz,
+  [d.adresse?.plz, ortData?.name].filter(Boolean).join(' '),
+  [ortData?.region, ortData?.land ? landName(ortData.land) : undefined].filter(Boolean).join(', '),
+].filter((x): x is string => Boolean(x));
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: d.name,
+  description: d.kurztext,
+  ...(d.adresse && ortData
+    ? {
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: [d.adresse.strasse, d.adresse.zusatz].filter(Boolean).join(', '),
+          ...(d.adresse.plz ? { postalCode: d.adresse.plz } : {}),
+          addressLocality: ortData.name,
+          ...(ortData.region ? { addressRegion: ortData.region } : {}),
+          addressCountry: ortData.land,
+        },
+      }
+    : {}),
+  ...(d.telefon ? { telephone: d.telefon } : {}),
+  ...(d.email ? { email: d.email } : {}),
+  ...(d.website ? { url: d.website } : {}),
+  ...(d.lat != null && d.lng != null
+    ? { geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng } }
+    : {}),
+};
+---
+<Base
+  title={`${d.name} – ${ortData?.name ?? ''} – SchaureinWeb`.replace('– – ', '– ')}
+  description={d.kurztext}
+  active="verzeichnis"
+  noindex={d.status !== 'aktiv'}
+>
+  <header class="border-b bg-card">
+    <div class="mx-auto max-w-6xl px-5 py-10 md:py-12">
+      <Breadcrumbs items={[{ href: '/', label: 'Start' }, { href: '/verzeichnis/', label: 'Verzeichnis' }, { label: d.name }]} />
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{d.name}</h1>
+      {d.kurztext && d.kurztext !== d.name && <p class="mt-3 max-w-3xl text-[1.08rem] text-muted">{d.kurztext}</p>}
+      <div class="mt-4 flex flex-wrap gap-2">
+        {branchen.map((b) => (
+          <a href={`/branchen/${b.id}/`} class="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent-dark hover:bg-accent hover:text-white">{b.data.name}</a>
+        ))}
+        {ort && (
+          <a href={`/orte/${ort.id}/`} class="rounded-full border border-line px-3 py-1 text-sm font-medium hover:border-accent hover:text-accent-dark">{ortData?.name}</a>
+        )}
+      </div>
+    </div>
+  </header>
+
+  <section class="mx-auto grid max-w-6xl gap-10 px-5 py-10 md:grid-cols-[1fr_20rem] md:py-14">
+    <div>
+      {entry.body && entry.body.trim().length > 0 && (
+        <div class="prose-srw max-w-3xl">
+          <Content />
+        </div>
+      )}
+      {d.tags.length > 0 && (
+        <p class="mt-6 flex flex-wrap gap-2 text-xs text-muted">
+          {d.tags.map((t) => <span class="rounded-full border border-line px-2.5 py-0.5">#{t}</span>)}
+        </p>
+      )}
+    </div>
+
+    <aside class="space-y-6">
+      {(addressLines.length > 0 || d.telefon || d.email || d.website) && (
+        <div class="card p-5">
+          <h2 class="kicker">Kontakt</h2>
+          {addressLines.length > 0 && (
+            <address class="mt-3 not-italic leading-relaxed">
+              {addressLines.map((l) => <span class="block">{l}</span>)}
+            </address>
+          )}
+          <dl class="mt-4 space-y-2 text-[0.95rem]">
+            {d.telefon && (
+              <div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Telefon</dt>
+                <dd><a class="text-accent-dark hover:underline" href={`tel:${d.telefon.replace(/[^\d+]/g, '')}`}>{d.telefon}</a></dd></div>
+            )}
+            {d.email && (
+              <div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">E-Mail</dt>
+                <dd><a class="text-accent-dark hover:underline" href={`mailto:${d.email}`}>{d.email}</a></dd></div>
+            )}
+            {d.website && (
+              <div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Website</dt>
+                <dd><a class="aussen text-accent-dark hover:underline break-all" href={d.website} target="_blank" rel="noopener">{d.website.replace(/^https?:\/\//, '')}</a></dd></div>
+            )}
+          </dl>
+        </div>
+      )}
+      <div class="text-sm text-muted">
+        <p>Stand: {d.stand}</p>
+        <p class="mt-2"><a class="text-accent-dark hover:underline" href="/verzeichnis/">← Alle Einträge</a></p>
+      </div>
+    </aside>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+</Base>

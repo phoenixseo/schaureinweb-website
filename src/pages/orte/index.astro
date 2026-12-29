@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { aktiveEintraege, alleOrte } from '../../lib/data';
+import { landName } from '../../data/site';
+
+const eintraege = await aktiveEintraege();
+const orte = await alleOrte();
+const count = new Map<string, number>();
+for (const e of eintraege) count.set(e.data.ort, (count.get(e.data.ort) ?? 0) + 1);
+const belegt = orte.filter((o) => (count.get(o.id) ?? 0) > 0);
+
+const groups = new Map<string, Map<string, typeof belegt>>();
+for (const o of belegt) {
+  const land = o.data.land;
+  const region = o.data.region ?? '';
+  if (!groups.has(land)) groups.set(land, new Map());
+  const reg = groups.get(land)!;
+  if (!reg.has(region)) reg.set(region, []);
+  reg.get(region)!.push(o);
+}
+---
+<Base title="Orte – SchaureinWeb" description="Alle Orte im Verzeichnis von SchaureinWeb." active="orte">
+  <PageHeader kicker="Verzeichnis" title="Orte" lead="Städte, in denen das Verzeichnis Anbieter zeigt – gruppiert nach Region und Land." />
+  <section class="mx-auto max-w-6xl px-5 py-10 md:py-14">
+    {[...groups.entries()].map(([land, regs]) => (
+      <div class="mb-10">
+        <h2 class="text-xl font-bold">{landName(land)}</h2>
+        {[...regs.entries()].map(([region, list]) => (
+          <div class="mt-4">
+            {region && <h3 class="kicker">{region}</h3>}
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {list.map((o) => (
+                <li>
+                  <a href={`/orte/${o.id}/`} class="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-1.5 text-sm font-medium hover:border-accent hover:text-accent-dark">
+                    {o.data.name} <span class="text-muted">{count.get(o.id)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+</Base>

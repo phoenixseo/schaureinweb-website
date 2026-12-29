@@ -1,0 +1,44 @@
+---
+owner: phoenixseo
+typ: privat
+art: website
+status: konzept
+stand: 2026-12-29
+---
+
+# AGENTS.md — Schaureinweb (Verzeichnis + Apps)
+
+Neubau von schaureinweb.de als Astro-Verzeichnis (Navigation Branche × Ort) mit Apps-Bereich.
+**Konzept und Bauplan:** `vault/vault_devel/projects/schaureinweb-website/index.md` — dort steht alles
+(Bestand, Datenmodell, IA, Redirects, Phasen). Erst nach Freigabe bauen.
+
+## Material (hier im Ordner, gitignoriert)
+
+`original/api/` — Export vom 29.12.2026: `listings.json` (23 Einträge mit Meta/Termen/Inhalt/Thumb),
+`pages.json` (19), `posts.json` (3), `categories.json`, `locations.json`, `tags.json`, `media.json`,
+`listings-rest.json`. `original/uploads/` — 34 Medien (7,9 MB).
+Backup auf Hostinger: `~/backups/schaureinweb-de-2026-12-29.tar.gz` (161,6 MB),
+`~/backups/schaureinweb-db-2026-12-29.sql.gz` (405 KB).
+
+## Wichtig für den Umbau
+
+- **Apps bleiben liegen, wo sie sind:** `public_html/apps.schaureinweb.de/` (29 MB, PHP) ist Docroot der
+  Subdomain; Hostinger sichert nur `public_html`, auslagern ist dort nicht vorgesehen. Deshalb: vor dem
+  ersten Deploy per SSH die WordPress-Dateien löschen (Liste siehe Vault-Dokument §9), Apps-Ordner stehen
+  lassen; der Workflow deployt danach mit `rsync --delete --exclude 'apps.schaureinweb.de/'` und prüft per
+  SSH/HTTP, dass die Subdomain weiter 200 liefert. `ads.txt` darf weg (kein Ertrag).
+- Alte Eintrags-URLs bleiben `/verzeichnis/<slug>/`.
+- Alte WordPress-Installation (Astra + Directorist) erst nach Live-Check entfernen, Backup vorher steht.
+
+## Entschieden (29.12.2026)
+
+Apps bleiben im public_html (Deploy nimmt sie aus) · **ads.txt wird gelöscht** · **eigener GA4-Datenstrom**
+für schaureinweb.de (Mess-ID kommt von Frank) · **kein Featured mehr** (Feld und Block gestrichen) ·
+**Adressformat einheitlich international**: `adresse.strasse/zusatz/plz` + `ort` mit `region` und
+`land` (ISO 3166-1 alpha-2). Review-Befunde (29.12.2026) sind im Konzept eingearbeitet.
+
+Raster abgestimmt 29.12.2026: 6 Sammelbranchen (§12) · „Eintrag vorschlagen“ entfällt ersatzlos.
+
+## Offen
+
+Nur noch: GA4-Mess-ID des neuen Streams.
