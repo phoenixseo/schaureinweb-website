@@ -6,7 +6,7 @@ const eintraege = defineCollection({
   schema: z.object({
     name: z.string().min(1),
     branchen: z.array(z.string().min(1)).min(1),
-    ort: z.string().min(1),
+    ort: z.string().min(1).optional(),
     adresse: z
       .object({
         strasse: z.string().min(1),

@@ -54,7 +54,7 @@ const jsonld = {
 };
 ---
 <Base
-  title={`${d.name} – ${ortData?.name ?? ''} – SchaureinWeb`.replace('– – ', '– ')}
+  title={ortData ? `${d.name} – ${ortData.name} – SchaureinWeb` : `${d.name} – SchaureinWeb`}
   description={d.kurztext}
   active="verzeichnis"
   noindex={d.status !== 'aktiv'}

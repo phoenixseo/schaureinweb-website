@@ -14,7 +14,7 @@ const bCount = new Map<string, number>();
 const oCount = new Map<string, number>();
 for (const e of eintraege) {
   for (const b of e.data.branchen) bCount.set(b, (bCount.get(b) ?? 0) + 1);
-  oCount.set(e.data.ort, (oCount.get(e.data.ort) ?? 0) + 1);
+  if (e.data.ort) oCount.set(e.data.ort, (oCount.get(e.data.ort) ?? 0) + 1);
 }
 const bList = branchen.filter((b) => (bCount.get(b.id) ?? 0) > 0);
 const oList = orte.filter((o) => (oCount.get(o.id) ?? 0) > 0);

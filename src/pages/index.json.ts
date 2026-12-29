@@ -11,12 +11,14 @@ export const GET: APIRoute = async () => {
     slug: e.id,
     kurztext: e.data.kurztext,
     branchen: e.data.branchen.map((id) => ({ slug: id, name: bName.get(id) ?? id })),
-    ort: {
-      slug: e.data.ort,
-      name: o.get(e.data.ort)?.name ?? e.data.ort,
-      region: o.get(e.data.ort)?.region ?? null,
-      land: o.get(e.data.ort)?.land ?? null,
-    },
+    ort: e.data.ort
+      ? {
+          slug: e.data.ort,
+          name: o.get(e.data.ort)?.name ?? e.data.ort,
+          region: o.get(e.data.ort)?.region ?? null,
+          land: o.get(e.data.ort)?.land ?? null,
+        }
+      : null,
     url: `/verzeichnis/${e.id}/`,
   }));
   return new Response(JSON.stringify(data), {

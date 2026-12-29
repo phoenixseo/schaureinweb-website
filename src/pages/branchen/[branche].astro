@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 const { branche, eintraege } = Astro.props;
 const ui = getBranchUi(branche.id);
 const orte = await alleOrte();
-const orteImBereich = [...new Set(eintraege.map((e) => e.data.ort))]
+const orteImBereich = [...new Set(eintraege.map((e) => e.data.ort).filter((x): x is string => Boolean(x)))]
   .map((id) => orte.find((o) => o.id === id))
   .filter((o): o is NonNullable<typeof o> => Boolean(o));
 ---

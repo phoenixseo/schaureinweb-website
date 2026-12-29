@@ -13,7 +13,7 @@ const oName = new Map(orte.map((o) => [o.id, o.data.name]));
 const suchText = (e: (typeof eintraege)[number]) =>
   [
     e.data.name,
-    oName.get(e.data.ort) ?? '',
+    (e.data.ort ? oName.get(e.data.ort) : '') ?? '',
     ...e.data.branchen.map((b) => bName.get(b) ?? ''),
     e.data.kurztext,
     ...e.data.tags,

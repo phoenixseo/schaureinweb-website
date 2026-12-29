@@ -8,7 +8,7 @@ import { landName } from '../../data/site';
 const eintraege = await aktiveEintraege();
 const orte = await alleOrte();
 const count = new Map<string, number>();
-for (const e of eintraege) count.set(e.data.ort, (count.get(e.data.ort) ?? 0) + 1);
+for (const e of eintraege) if (e.data.ort) count.set(e.data.ort, (count.get(e.data.ort) ?? 0) + 1);
 const belegt = orte.filter((o) => (count.get(o.id) ?? 0) > 0);
 
 const groups = new Map<string, Map<string, typeof belegt>>();

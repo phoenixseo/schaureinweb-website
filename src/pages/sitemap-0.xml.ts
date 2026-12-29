@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const [eintraege, branchen, orte] = await Promise.all([aktiveEintraege(), alleBranchen(), alleOrte()]);
   const paths: string[] = ['/', '/verzeichnis/', '/branchen/', '/orte/', '/apps/', '/impressum/', '/datenschutz/'];
   const usedB = new Set(eintraege.flatMap((e) => e.data.branchen));
-  const usedO = new Set(eintraege.map((e) => e.data.ort));
+  const usedO = new Set(eintraege.map((e) => e.data.ort).filter((x): x is string => Boolean(x)));
   for (const b of branchen) if (usedB.has(b.id)) paths.push(`/branchen/${b.id}/`);
   for (const o of orte) if (usedO.has(o.id)) paths.push(`/orte/${o.id}/`);
   for (const e of eintraege) paths.push(`/verzeichnis/${e.id}/`);
