@@ -130,3 +130,24 @@ via Nominatim, 29.12.2026):
 - Xerox Hamburg: nur Registerdaten (Neumühlen 15); Domain tot.
 - Weiter offen: Wachholz (Adresse, Kontakt, Website), Xerox Hamburg (Telefon, E-Mail, Website),
   Walking Brands und Maju.K (Logo).
+
+## Runde 4 — 29.12.2026: Einträge 31–35 ergänzt (alle neuen Einträge komplett)
+
+| Eintrag | Ort / Adresse | Telefon | E-Mail | Website | Logo |
+|---|---|---|---|---|---|
+| wtsh | Lorentzendamm 24, 24103 Kiel | 0431 66 66 6-0 | info@wtsh.de | ja | ja |
+| gens-der-allianz | ohne Ort | — | — | ja | — |
+| johannes-christoph-moderegger | ohne Ort, Entwurf | — | — | — | — |
+| simone-b-events | Eutiner Straße 43, 23714 Malente (neu) | 04523 201331 | info@simonebevents.de | — | — |
+| vita-lernwerkstatt | Zürich, ohne Adresse | — | — | — | — |
+
+- Neue Orte: `malente` (Malente, Schleswig-Holstein).
+- WTSH: WTSH Wirtschaftsförderung und Technologietransfer Schleswig-Holstein GmbH, Kiel (Impressum).
+- Simone B. Events: Adresse/Telefon aus einem Cylex-Eintrag, E-Mail aus einem Kurs-PDF auf der Domain;
+  Website liefert PHP-Fatal-Error. Angebot (Tanz, Fitness, Coaching) aus Kursunterlagen und YouTube-Kanälen.
+- Gens der Allianz: WoW-Gilde auf Realm Thrall (Allianz), gegründet 27.08.2009, 814 Mitglieder (Website).
+- Vita-Lernwerkstatt: nur Registerdaten (Tina Lopane, Zürich), Website tot; kein Archiv-Snapshot.
+- Johannes Christoph Moderegger: Autor des Buchs „Modefotografie in Deutschland 1929–1955“; bewusst
+  `status: entwurf` (keine Website, kein Ort, Person).
+- **Damit sind alle 35 neuen Vault-Einträge mit Kurztext und Langtext versehen.** Restlücken: siehe oben
+  (Wachholz, Xerox, Midifine, Oliva4me, Einfach-Mitbringen, INNOVAZE, Simone B. Events, Hanseatic, Vita).
