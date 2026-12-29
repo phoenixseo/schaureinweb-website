@@ -49,3 +49,30 @@ Branchen-Mapping Vault → Verzeichnis:
   Eintrag ohne Website drin — bei Bedarf auf entwurf/archiviert stellen. Vault führt „Springer Nature"
   (Berlin, springernature.com); der Bestandseintrag heißt „Springer Verlag GmbH" (Heidelberg,
   springer.com) — nicht doppelt angelegt.
+
+## Runde 1 — 29.12.2026: erste 10 Einträge ergänzt
+
+Adresse, Koordinaten, Telefon, E-Mail, Kurztext und Langtext nachgetragen (Quelle: Impressum/Kontakt/
+Über uns der jeweiligen Website, abgeglichen mit dem Netzwerk-Register von phoenixseo.de; Koordinaten
+via Nominatim, 29.12.2026):
+
+| Eintrag | Adresse | Telefon | E-Mail | Website | Logo |
+|---|---|---|---|---|---|
+| arbeitssicherheit-schoendienst | Ziegeleschle 1, 78183 Hüfingen | 0771 920 317 40 | info@as-schoendienst.de | ja | ja |
+| balticsoft | Am Sonnenhang 5, 23730 Neustadt in Holstein | 04561 595 00 20 | office@balticsoft.de | ja | ja |
+| ludwig-paehlke | Hammer Steindamm 3, 22089 Hamburg | 040 23 68 75 0 | info@ludwig-paehlke.de | ja | ja |
+| schwedenstube | Lindenstraße 5a, 23558 Lübeck | 0160 93471928 | info@schwedenstube.de | ja | — |
+| einfach-mitbringen | Über der Glonn 40, 85238 Petershausen | — | — | — | — |
+| finnlines | Einsiedelstraße 43-45, 23554 Lübeck | 0451 1507 0 | info.de@finnlines.com | ja | ja |
+| hanseatic-stock-publishing | Schönböckener Straße 28 d, 23556 Lübeck | 0451 98 90 1748 | — | ja | — |
+| horizont-luebeck | Germanenweg 7, 23568 Lübeck | 0451 20207514 | info@luebeck-horizont.de | ja | — |
+| hypersoft | Amtsstraße 9, 22143 Hamburg | 040 66905100 | info@hypersoft.de | ja | ja |
+| innovaze-media | Friedrich-List-Straße 6, 70771 Leinfelden-Echterdingen | — | — | — | — |
+
+- Branchenwechsel in Runde 1: Schwedenstube `einkaufen` → `freizeit-bildung` (Reiseportal),
+  Hanseatic Stock Publishing `freizeit-bildung` → `recht-finanzen` (Investor Relations). Branchen-
+  beschreibungen für `freizeit-bildung` und `recht-finanzen` entsprechend erweitert.
+- Namen an Impressum angeglichen: „Arbeitssicherheit Schöndienst GmbH“ (vorher ohne GmbH).
+- `horizont Lübeck` nutzt die aktuelle Website-Adresse Germanenweg 7 (Register führt noch Eschenburgstraße 15).
+- Weiter offen bei diesen 10: Einfach-Mitbringen (Telefon/E-Mail/Website), INNOVAZE MEDIA
+  (Telefon/E-Mail/Website, Insolvenz/Übernahme 2025 im Langtext vermerkt), Hanseatic (E-Mail).
