@@ -106,3 +106,27 @@ via Nominatim, 29.12.2026):
 - Weiter offen: Midifine (Adresse, E-Mail), Oliva4me (Telefon, E-Mail, Website), kulturbuero (Website-Link
   ist die städtische Kulturbüro-Seite), PAV/Schlaadt/ServiceValue/SIE/UGE/Vogel haben keine Logos im
   Register außer den kopierten.
+
+## Runde 3 — 29.12.2026: Einträge 21–30 ergänzt
+
+| Eintrag | Ort / Adresse | Telefon | E-Mail | Website | Logo |
+|---|---|---|---|---|---|
+| wachholz-immobilien | Lübeck, ohne Adresse | — | — | — | — |
+| walking-brands | Hallerstraße 76, 20146 Hamburg | 040 807 921 10 | walkthisway@walkingbrands.de | ja | — |
+| wein-riegger | Werner-von-Siemens-Straße 8, 78052 Villingen-Schwenningen | 07721 70984 | wein@wein-riegger.de | ja | ja |
+| xerox-hamburg | Neumühlen 15, 22763 Hamburg | — | — | — | ja |
+| zahnaerzte-roeckstrasse-4 | Roeckstraße 4, 23568 Lübeck | 0451 39 73 677 | zahnaerzte@roeckstrasse4.de | ja | ja |
+| maju-k | Johann-Sebastian-Bach-Straße 8, 23556 Lübeck | 0451 9299 42 19 | kontakt@maju-k.de | ja | — |
+| orangemedia | Stresemannstraße 29, 22769 Hamburg | 040 226 372-0 | info@orangemedia.de | ja | ja |
+| resulted-luebeck | Schlutuper Kirchstraße 5, 23568 Lübeck | 0151 2303 1020 | kontakt@resulted.de | ja | ja |
+| sowespoke-ag | Eurotec-Ring 15, 47445 Moers | 02841 781 40 90 | info@sowespoke.com (Cloudflare-dekodiert) | ja | ja |
+| tenshitec | Mitterweg 1a, 85290 Geisenfeld | 08452 30 63 68 0 | kontakt@tenshitec.de | ja | ja |
+
+- Adressen aus den Impressen (aktueller als das Register): Walking Brands Hallerstraße 76 statt
+  Rothenbaumchaussee 209; Maju.K Johann-Sebastian-Bach-Straße 8 statt Hansestraße 11; Resulted Schlutuper
+  Kirchstraße 5 statt Hüxstraße 19.
+- Wein-Riegger: Viktor Riegger GmbH, seit 1880, jetzt von Christopher und Sebastian Lauinger geführt.
+- Wachholz Immobilien: Betrieb Ende 2020 eingestellt (steht so im Langtext), keine Website.
+- Xerox Hamburg: nur Registerdaten (Neumühlen 15); Domain tot.
+- Weiter offen: Wachholz (Adresse, Kontakt, Website), Xerox Hamburg (Telefon, E-Mail, Website),
+  Walking Brands und Maju.K (Logo).
