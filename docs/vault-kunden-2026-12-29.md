@@ -76,3 +76,33 @@ via Nominatim, 29.12.2026):
 - `horizont Lübeck` nutzt die aktuelle Website-Adresse Germanenweg 7 (Register führt noch Eschenburgstraße 15).
 - Weiter offen bei diesen 10: Einfach-Mitbringen (Telefon/E-Mail/Website), INNOVAZE MEDIA
   (Telefon/E-Mail/Website, Insolvenz/Übernahme 2025 im Langtext vermerkt), Hanseatic (E-Mail).
+
+## Runde 2 — 29.12.2026: Einträge 11–20 ergänzt
+
+| Eintrag | Ort / Adresse | Telefon | E-Mail | Website | Logo |
+|---|---|---|---|---|---|
+| kulturbuero-hansestadt-luebeck | Schildstraße 12, 23539 Lübeck | 0451 122 4101 | kulturbuero@luebeck.de | luebeck.de/…/kulturbuero | ja (Stadtwappen) |
+| midifine-systems | Hamburg, keine Adresse | 040 600 138 95 (aus Shop-Banner) | — | — | ja (Shop-Banner) |
+| ms-reifencenter | Daimlerstraße 25, 23617 Stockelsdorf | 0451 20 990 42 | info@ms-reifencenter.de | ja | ja |
+| oliva4me | Calle José Luis García 10, 28814 Daganzo de Arriba | — | — | — | — |
+| pav | Hamburger Straße 6, 22952 Lütjensee (neu) | 04154 799 0 | info@pav.de | ja | — |
+| schlaadt | Schwalbacher Straße 123, 65391 Lorch | 06726 803 0 | info@schlaadt.de | ja | ja |
+| servicevalue | Dürener Straße 341, 50935 Köln | 0221 67 78 67 0 | info@servicevalue.de | ja | ja |
+| sie-der-hansestadt-luebeck | Wattstraße 7, 23566 Lübeck | 0451 609 90 30 | info@aph-luebeck.de | aph-luebeck.de/de | — |
+| uge | Anna-Ismair-Weg 4, 85646 Anzing (neu) | 089 92 86 13 90 | info@umzug-ganzeinfach.de | ja | — |
+| vogel-advisors | Heubergredder 29 B, 22297 Hamburg | 0172 4031282 | ludwig.vogel@vogel-advisors.com (Register, nicht im Impressum) | ja | ja |
+
+- Neue Orte: `luetjensee` (Lütjensee, Schleswig-Holstein), `anzing` (Anzing, Bayern).
+- PAV ist laut eigenem Impressum Paul Albrechts Verlag GmbH in Lütjensee (nicht ohne Ort) – Ort, Adresse,
+  Telefon und E-Mail nachgetragen. Name bleibt „PAV“.
+- UGE: Einzelunternehmen Jürgen Chalon in Anzing; Website umzug-ganzeinfach.de ist das Portal
+  „Umzug ganzeinfach“.
+- Schlaadt → „Schlaadt GmbH“ (Impressum).
+- Oliva4me: Koordinaten sind die Ortsmitte Daganzo de Arriba (Nominatim; Hausnummer nicht gefunden).
+- Kulturbüro: Die Website der Stadt nennt die PLZ 23539 (Postfach-PLZ der Stadtverwaltung); Adresse so
+  übernommen. Koordinaten zeigen auf die Schildstraße in der Innenstadt (23552).
+- Midifine Systems: Telefonnummer aus dem Shop-Banner im Register-Logo (040 600 138 95), keine weitere
+  Quelle; Website/Shop tot.
+- Weiter offen: Midifine (Adresse, E-Mail), Oliva4me (Telefon, E-Mail, Website), kulturbuero (Website-Link
+  ist die städtische Kulturbüro-Seite), PAV/Schlaadt/ServiceValue/SIE/UGE/Vogel haben keine Logos im
+  Register außer den kopierten.
