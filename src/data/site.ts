@@ -1,4 +1,7 @@
 export const siteName = 'SchaureinWeb';
+
+/** GA4-Datenstrom „Verzeichnis“ (Frank, 29.12.2026). Leer = kein Banner/kein Tracking. */
+export const ga4Id = 'G-NYXW3KNPK8';
 export const siteUrl = 'https://schaureinweb.de';
 export const siteDescription =
   'SchaureinWeb zeigt Dienstleister und Firmen nach Branche und Ort – und hat praktische Web-Tools gleich daneben.';

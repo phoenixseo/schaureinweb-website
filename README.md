@@ -11,7 +11,8 @@ Web-Apps unter apps.schaureinweb.de.
 ```bash
 npm install
 npm run import    # einmalig: original/api/listings.json → src/content/{eintraege,branchen,orte}
-npm run build     # 50 Seiten nach dist/
+npm run build     # 51 Seiten nach dist/
+node scripts/gate-check.mjs   # Analytics-Gate + Sitemap prüfen
 npm run dev
 ```
 
@@ -28,5 +29,5 @@ npm run dev
 
 ## Status
 
-Phase 1 fertig (Gerüst + Datenmodell). Phase 2: Content bereinigen. Phase 3: Redirects/SEO/GA.
-Phase 4: Go-live (Apps-Ordner bleibt, rsync mit `--exclude 'apps.schaureinweb.de/'` — siehe Konzept §9).
+Phase 1 (Gerüst), 2 (Content-Abgleich) und 3 (Redirects, Sitemap, GA4-Gate) fertig. Offen: GSC-Verify
+(Token von Frank), Phase 4: Go-live (Apps-Ordner bleibt, rsync mit `--exclude 'apps.schaureinweb.de/'` — siehe Konzept §9).

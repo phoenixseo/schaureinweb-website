@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { siteName, siteDescription } from '../data/site';
+import { siteName, siteDescription, ga4Id } from '../data/site';
 
 interface Props {
   title?: string;
@@ -39,6 +39,41 @@ const nav = [
   <meta property="og:locale" content="de_DE">
   <meta name="theme-color" content="#2563eb">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {ga4Id && (
+    <script is:inline define:vars={{ ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem('srw-analytics') === 'granted'; } catch (e) {}
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: granted ? 'granted' : 'denied'
+        });
+        window.srwAnalytics = function () {
+          if (window.srwAnalyticsLoaded) return;
+          window.srwAnalyticsLoaded = true;
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+          document.head.appendChild(s);
+          document.addEventListener('click', function (ev) {
+            var a = ev.target && ev.target.closest ? ev.target.closest('a.aussen') : null;
+            if (!a) return;
+            gtag('event', 'outbound_click', {
+              link_url: a.href,
+              link_text: (a.textContent || '').trim().slice(0, 100)
+            });
+          });
+        };
+        if (granted) window.srwAnalytics();
+      })();
+    </script>
+  )}
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Zum Inhalt springen</a>
@@ -89,7 +124,14 @@ const nav = [
           <li><a class="hover:text-accent-dark" href="/impressum/">Impressum</a></li>
           <li><a class="hover:text-accent-dark" href="/datenschutz/">Datenschutz</a></li>
         </ul>
-        <p class="mt-4 text-xs text-muted">Keine Cookies, kein Tracking.</p>
+        {ga4Id ? (
+          <p class="mt-4 text-xs text-muted">
+            Tracking nur mit deiner Zustimmung.{' '}
+            <a class="underline hover:text-accent-dark" href="/datenschutz/#analytics" data-consent-open>Tracking-Einstellungen</a>
+          </p>
+        ) : (
+          <p class="mt-4 text-xs text-muted">Keine Cookies, kein Tracking.</p>
+        )}
       </div>
     </div>
     <div class="border-t">
@@ -98,5 +140,69 @@ const nav = [
       </div>
     </div>
   </footer>
+  {ga4Id && (
+    <div id="consent" class="consent" hidden role="region" aria-label="Tracking-Einstellungen">
+      <div class="consent-inner">
+        <div>
+          <p class="consent-title">Dürfen wir mitzählen?</p>
+          <p class="consent-text">
+            Diese Seite möchte mit Google Analytics sehen, wie viele Menschen sie erreichen. Das Skript lädt erst,
+            wenn du zustimmst – davor geht nichts an Google. <a href="/datenschutz/#analytics">Mehr dazu</a>
+          </p>
+        </div>
+        <div class="consent-actions">
+          <button type="button" class="btn btn-accent" data-consent="granted">Ja, erlauben</button>
+          <button type="button" class="btn" data-consent="denied">Nein, danke</button>
+        </div>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var box = document.getElementById('consent');
+        if (!box) return;
+        var key = 'srw-analytics';
+        var stored = null;
+        try { stored = localStorage.getItem(key); } catch (e) {}
+        if (!stored) box.hidden = false;
+
+        function dropAnalyticsCookies() {
+          var host = location.hostname;
+          var parent = '.' + host.replace(/^www\./, '').split('.').slice(-2).join('.');
+          var targets = ['', '; domain=' + host, '; domain=' + parent];
+          document.cookie.split(';').forEach(function (c) {
+            var name = c.split('=')[0].trim();
+            if (name !== '_ga' && !/^_ga_/.test(name) && name !== '_gid' && name !== '_gcl_au') return;
+            targets.forEach(function (d) {
+              document.cookie = name + '=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT' + d;
+            });
+          });
+        }
+
+        if (stored === 'denied') dropAnalyticsCookies();
+
+        box.addEventListener('click', function (ev) {
+          var btn = ev.target.closest ? ev.target.closest('[data-consent]') : null;
+          if (!btn) return;
+          var choice = btn.getAttribute('data-consent');
+          try { localStorage.setItem(key, choice); } catch (e) {}
+          box.hidden = true;
+          if (choice === 'granted') {
+            if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'granted' });
+            if (typeof window.srwAnalytics === 'function') window.srwAnalytics();
+          } else {
+            dropAnalyticsCookies();
+            if (window.srwAnalyticsLoaded) location.reload();
+          }
+        });
+
+        document.querySelectorAll('[data-consent-open]').forEach(function (el) {
+          el.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            box.hidden = false;
+          });
+        });
+      })();
+    </script>
+  )}
 </body>
 </html>

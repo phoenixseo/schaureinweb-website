@@ -1,0 +1,66 @@
+# SchaureinWeb – statische Astro-Seite
+Options -Indexes
+DirectoryIndex index.html index.htm
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# www → ohne www
+RewriteCond %{HTTP_HOST} ^www\.schaureinweb\.de$ [NC]
+RewriteRule ^(.*)$ https://schaureinweb.de/$1 [R=301,L]
+
+# http → https
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://schaureinweb.de/$1 [R=301,L]
+
+# Alte Übersichtsseiten
+RewriteRule ^all-listings/?$ /verzeichnis/ [R=301,L]
+RewriteRule ^location/?$ /orte/ [R=301,L]
+RewriteRule ^kategorie/?$ /branchen/ [R=301,L]
+
+# Alte Kategorien /kat/<slug>/ → 6 Branchen (Konzept §5)
+RewriteRule ^kat/(dienstleistungen-b2b|dienstleistungen-b2c)/?$ /branchen/dienstleistungen/ [R=301,L]
+RewriteRule ^kat/gastronomie-lebensmittel/?$ /branchen/gastronomie-lebensmittel/ [R=301,L]
+RewriteRule ^kat/einkaufen-einzelhandel/?$ /branchen/einkaufen/ [R=301,L]
+RewriteRule ^kat/finanzen-recht/?$ /branchen/recht-finanzen/ [R=301,L]
+RewriteRule ^kat/handwerk-industrie/?$ /branchen/handwerk-industrie/ [R=301,L]
+RewriteRule ^kat/bauen-wohnen/?$ /branchen/handwerk-industrie/ [R=301,L]
+RewriteRule ^kat/(bildung-wissen|freizeit-unterhaltung|schoenheit-wellness)/?$ /branchen/freizeit-bildung/ [R=301,L]
+RewriteRule ^kat/.*$ /branchen/ [R=301,L]
+
+# Alte Orte /single-location/<slug>/ → Ortsseite (13 Städte) bzw. /orte/
+RewriteRule ^single-location/(bad-duerrheim|berlin|ebersberg|hamburg|heidelberg|huefingen|kaiserslautern|luebeck|pocking|siegen|vaterstetten|villingen-schwenningen|wettenberg)/?$ /orte/$1/ [R=301,L]
+RewriteRule ^single-location/.*$ /orte/ [R=301,L]
+
+# Datenschutz, Blog, Pagination
+RewriteRule ^datenschutzerklaerung/?$ /datenschutz/ [R=301,L]
+RewriteRule ^blog/?$ / [R=301,L]
+RewriteRule ^(google-my-business|link-verzeichnis|web-verzeichnis)/?$ / [R=301,L]
+RewriteRule ^page/[0-9]+/?$ / [R=301,L]
+
+# Alte Directorist-Template-Seiten
+RewriteRule ^(checkout|dashboard|sign-in|add-listing|author-profile|search-result|search-home|transaction-failure|payment-receipt)/?$ / [R=301,L]
+RewriteRule ^single-tag/.*$ / [R=301,L]
+
+# WordPress-Pfade: 404, keine Weiterleitung
+RewriteRule ^wp-.*$ - [R=404,L]
+
+# Trailing Slash für Seiten (nicht für Dateien mit Endung)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>

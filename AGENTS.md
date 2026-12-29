@@ -51,7 +51,14 @@ Astro-6-Seiten in `src/pages/`: Start, `/verzeichnis/` (Suche per JS), `/verzeic
 `/branchen/` + `/branchen/<slug>/`, `/orte/` + `/orte/<slug>/`, `/apps/`, `/impressum/`,
 `/datenschutz/`, `404`, `/index.json`.
 
+## Stand Phase 3 (29.12.2026)
+
+`.htaccess` (public/.htaccess), Sitemap (`sitemap-index.xml` → `sitemap-0.xml`, 50 URLs), robots.txt,
+GA4 `G-NYXW3KNPK8` mit Consent-Gate (`srw-analytics`) und `outbound_click` auf `a.aussen` sind drin;
+`node scripts/gate-check.mjs` prüft dist (50 Seiten, 0 Fehler). GSC-Verify braucht noch den Meta-Token von
+Frank (in die GSC-Property eintragen).
+
 ## Offen
 
-Phase 3 (Redirects, Sitemap, GSC, GA4-Gate) · Phase 4 (Deploy). GA4-Mess-ID des neuen Streams kommt von
-Frank.
+Phase 4 (Deploy: GitHub-Repo, Action mit rsync --delete --exclude apps.schaureinweb.de/, Gate, Cache,
+Live-Check). GSC: Token von Frank, dann Meta-Tag in Base.astro + Sitemap einreichen.
