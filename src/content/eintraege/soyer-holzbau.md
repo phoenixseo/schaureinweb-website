@@ -13,6 +13,7 @@ status: "aktiv"
 stand: "2026-12-29"
 kurztext: "Holzbau aus Ebersberg seit 1991 – Balkone, Carports, Terrassen und mehr."
 email: "info@soyer-holzbau.de"
+logo: "/logos/soyer-holzbau.svg"
 ---
 
 Mit Soyer Holzbau zu Ihrem Traumbalkon!

@@ -13,6 +13,21 @@ stand: "2026-12-29"
 kurztext: "Gesundes Catering für Meetings, Firmenfeiern und Events in Hamburg – nachhaltig und vielfältig."
 telefon: "040 66871133"
 email: "info@greenlovers.de"
+logo: "/logos/green-lovers.svg"
 ---
 
-Die Top-Adresse für gesundes Catering in Hamburg. Wir bieten nachhaltiges Catering z.B. für Veggie Days, Workshops, Konferenzen, Meetings, Firmenfeiern, Business Lunch, Weihnachtsfeiern und interne Firmen Events.
+green lovers Catering beliefert Unternehmen und private Anlässe in Hamburg mit frischer, gesunder Küche – nachhaltig und mit unkomplizierter Planung.
+
+## Anlässe und Formate
+
+- **Business:** Meetings, Workshops, Konferenzen, Business Lunch, Veggie Days und interne Firmen-Events
+- **Feiern:** Firmenfeiern und Weihnachtsfeiern, auch private Anlässe
+- **Küche:** Fingerfood, belegte Brote, Salate und Bowls, Suppen, Currys und Desserts – mit veganen und vegetarischen Optionen
+- **Bestellung:** über den Catering-Shop auf greenlovers.de; Liefergebiete in Hamburg
+
+## Weitere Angebote
+
+- **Zwei Restaurants** in Hamburg: am Rathaus und in der HafenCity
+- **Konzept und Nachhaltigkeit:** Frische Küche für die Mittagspause, Speisekarten und Anlässe auf der Website
+
+Sitz ist die Kleine Johannisstraße 8 in 20457 Hamburg, Telefon 040 668 711 33.

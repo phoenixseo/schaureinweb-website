@@ -13,6 +13,7 @@ website: "https://luebeck-horizont.de/"
 status: "aktiv"
 stand: "2026-12-29"
 kurztext: "Systemisches Coaching, Supervision und Training \u2013 Praxis von Marion Schenk in L\u00fcbeck."
+logo: "/logos/horizont-luebeck.png"
 ---
 
 horizont Lübeck ist die Praxis von Marion Schenk in Lübeck-Gothmund: Coaching für Einzelne und Paare sowie Supervision für Führungskräfte, Teams und Mitarbeitende.

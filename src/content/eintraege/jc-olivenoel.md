@@ -13,6 +13,7 @@ stand: "2026-12-29"
 kurztext: "Online-Shop für griechisches Olivenöl in Bio-Qualität (Nativ Extra) aus Hamburg."
 telefon: "040 47194030"
 email: "cw@jc-bio-olivenoel.de"
+logo: "/logos/jc-olivenoel.webp"
 ---
 
 jc-bio-olivenoel.de - Online-Shop für griechisches Olivenöl in Premium Qualität, Bio Nativ Extra

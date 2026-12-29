@@ -13,6 +13,7 @@ website: "https://www.umzug-ganzeinfach.de/"
 status: "aktiv"
 stand: "2026-12-29"
 kurztext: "Umzugspreisvergleich umzug-ganzeinfach.de \u2013 Umzugsangebote von regionalen Umzugsfirmen vergleichen und bis zu 40 % sparen."
+logo: "/logos/uge.png"
 ---
 
 Umzug ganzeinfach (UGE) betreibt mit umzug-ganzeinfach.de einen Vergleichsportal für Umzüge. Wer umzieht, stellt einmal eine Anfrage und bekommt Angebote von regionalen, geprüften und versicherten Umzugsfirmen zugeschickt.

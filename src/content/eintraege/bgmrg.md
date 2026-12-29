@@ -13,6 +13,7 @@ status: "aktiv"
 stand: "2026-12-29"
 kurztext: "Bayerischer Glas- und Metallbau Rolf Grimm – Terrassendächer, Vordächer, Jalousien und Markisen aus Vaterstetten."
 email: "info@bgmrg.de"
+logo: "/logos/bgmrg.svg"
 ---
 
 Bayerischer Glas- und Metallbau Rolf Grimm

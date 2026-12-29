@@ -13,6 +13,16 @@ stand: "2026-12-29"
 kurztext: "green lovers in der HafenCity – Salate, Bowls und Suppen, gesund und frisch zubereitet."
 telefon: "040 69279364"
 email: "info@greenlovers.de"
+logo: "/logos/green-lovers.svg"
 ---
 
-Gesunde, köstliche und hochwertige Küche ist unsere absolute Leidenschaft. Wir freuen uns sehr, Dich bei uns im green lovers willkommen zu heißen! Erlebe ein innovatives Frischekonzept mit Fokus auf hochwertigen Salaten, individuellen Bowls, delikaten Suppen, knusprigen Panini, vitaminreichen Säften & Smoothies, erfrischenden Joghurts und köstlichen Desserts und kreativen Snacks.
+green lovers in der HafenCity ist einer von zwei Restaurants-Standorten in Hamburg. Das Frischekonzept setzt auf gesunde, köstliche und hochwertige Küche für die Mittagspause – zum Essen vor Ort oder zum Mitnehmen.
+
+## Das Angebot
+
+- **Salate und Bowls** – individuell zusammengestellt, dazu saisonale Angebote
+- **Suppen, Panini**, Joghurts und Desserts
+- **Säfte, Smoothies** und kreative Snacks
+- **Catering** für Unternehmen und private Anlässe über die Dachmarke green lovers
+
+Standort: Am Kaiserkai 65 in 20457 Hamburg, Telefon 040 69279364.

@@ -3,7 +3,7 @@ name: "Kanzlei Gietemann"
 branchen: ["recht-finanzen"]
 ort: "hamburg"
 adresse:
-  strasse: "Lottbeker Platz"
+  strasse: "Lottbeker Platz 11"
   plz: "22359"
 lat: 53.6742714
 lng: 10.1485908
@@ -13,14 +13,16 @@ status: "aktiv"
 stand: "2026-12-29"
 kurztext: "Rechtsanwalt Oliver Gietemann in Hamburg – Schwerpunkte Arbeits-, Miet-, Immobilien- und Maklerrecht."
 email: "info@kanzlei-gietemann.de"
+logo: "/logos/kanzlei-gietemann.svg"
 ---
 
-Rechtsanwalt Oliver Gietemann aus Hamburg mit den juristischen Schwerpunkten auf
+Die Kanzlei Gietemann ist die Kanzlei von Rechtsanwalt Oliver Gietemann am Lottbeker Platz 11 in Hamburg-Bergedorf. Sein Slogan: „Ich setze Ihr Recht für Sie durch.“
 
-- Maklerrecht
+## Rechtsgebiete
 
-- Arbeitsrecht
+- **Maklerrecht**
+- **Mietrecht**
+- **Immobilienrecht**
+- **Arbeitsrecht**
 
-- Immobilienrecht
-
-- Mietrecht
+Auf der Website gibt es zu diesen Rechtsgebieten eigene Seiten, einen Blog und eine Seite „Über mich“. Allgemeine Anfragen per E-Mail an info@kanzlei-gietemann.de oder telefonisch unter 040 47 19 38 47.

@@ -151,3 +151,57 @@ via Nominatim, 29.12.2026):
   `status: entwurf` (keine Website, kein Ort, Person).
 - **Damit sind alle 35 neuen Vault-Einträge mit Kurztext und Langtext versehen.** Restlücken: siehe oben
   (Wachholz, Xerox, Midifine, Oliva4me, Einfach-Mitbringen, INNOVAZE, Simone B. Events, Hanseatic, Vita).
+
+## Runde 5 — 29.12.2026: Altbestand (WordPress-Import) nachgezogen
+
+**Logos ergänzt (22 Einträge):** bgmrg, common-smartcard-e-v, de-pack-gmbh-co-kg, fc-huefingen-e-v,
+freddys-gartenbedarf, gastro-michel, green-lovers-catering, green-lovers-hafencity-hamburg,
+green-lovers-rathaus-hamburg, jc-olivenoel, kanzlei-gietemann, palais-de-la-danse,
+restaurant-diavolo-luebeck, soyer-holzbau, springer-verlag-gmbh, umzug-mega-aktiv, gaststaette-erlenhof
++ aus den Websites: dock11 (Favicon „11"), schwedenstube, horizont-luebeck, uge, sie-der-hansestadt-luebeck,
+walking-brands.
+
+- **green lovers:** Register-SVG war abgeschnitten („green love"); neu von greenlovers.de geholt und für alle
+  drei Einträge gesetzt.
+- **sozietaet-schmidt-et-schmidt:** Register-„logo.webp" ist ein Porträtfoto → **kein Logo gesetzt**.
+- **gaststaette-erlenhof:** Bisher lag ein Gebäudefoto als Logo drin (462 KB) → durch das echte Wortlogo
+  „Erlenhof" ersetzt (PNG von gaststaette-erlenhof.de).
+- **dock11:** Register-Logo ist weiß auf transparent (auf weißer Kachel unsichtbar) → Favicon „11" genutzt.
+- **pav:** Website-SVG ist eine „100 Jahre PAV 1925–2025"-Jubiläumsgrafik, kein Logo → nicht gesetzt.
+
+**Langtexte ausgebaut (aus den Website-Texten):** brohl-copy-und-print-gmbh (war leer), dock11,
+fc-huefingen-e-v, gastro-michel, green lovers ×3, kanzlei-gietemann, palais-de-la-danse,
+umzug-mega-aktiv, common-smartcard-e-v, gaststaette-erlenhof.
+
+**Kontaktdaten korrigiert/ergänzt (Quelle Website-Impressum):**
+- Common Smartcard: Am Rottwerk 34 (statt „Am Rottwerk"), Telefon 08531 41 00 207; offizieller Name
+  „Industrieverband für einheitliche Smartcard-Lösungen e. V.", Vorsitzender Ulrich Ludwig.
+- FC Hüfingen: Telefon 0170 5779877 (1. Vorsitzender Karl Fritschi).
+- Gastro-Michel: info@gastro-michel.de (Cloudflare-dekodiert), Geschäftsführer Michael Knipp.
+- Kanzlei Gietemann: Lottbeker Platz 11 (Hausnummer ergänzt).
+- Springer Verlag: Telefon 06221 487 0 (aus Springer-Impressum/Snippet); **keine E-Mail** auf der Website
+  (Client-Challenge) → Lücke bleibt.
+- Umzug Mega Aktiv: Website ist jetzt auf Seniorenumzüge ausgerichtet („Seniorenumzüge Lübeck & Umgebung",
+  Festpreis-Garantie); Impressum nennt als Inhaberin Tonika Todorova (Register: Daniel Dimitrov),
+  Adresse Seminarweg 2, 23909 Ratzeburg bestätigt. Kurztext/Langtext angepasst.
+
+**Status:** Freddys Gartenbedarf wieder `entwurf` (Shopify meldet „Store unavailable", Website tot);
+damit 56 aktive Einträge, 2 Entwürfe, 27 Orte, Sitemap 96 URLs.
+
+**Weiter offen (Stand nach Runde 5):**
+
+- **ohne Telefon (9):** einfach-mitbringen, freddys-gartenbedarf*, gens-der-allianz, innovaze-media,
+  johannes-christoph-moderegger*, oliva4me, vita-lernwerkstatt, wachholz-immobilien, xerox-hamburg
+- **ohne E-Mail (12):** einfach-mitbringen, freddys-gartenbedarf*, gens-der-allianz,
+  hanseatic-stock-publishing, innovaze-media, johannes-christoph-moderegger*, midifine-systems, oliva4me,
+  springer-verlag-gmbh, vita-lernwerkstatt, wachholz-immobilien, xerox-hamburg
+- **ohne Website (10):** einfach-mitbringen, freddys-gartenbedarf*, innovaze-media,
+  johannes-christoph-moderegger*, midifine-systems, oliva4me, simone-b-events, vita-lernwerkstatt,
+  wachholz-immobilien, xerox-hamburg
+- **ohne Logo (13):** brohl-copy-und-print-gmbh, einfach-mitbringen, gens-der-allianz,
+  hanseatic-stock-publishing, innovaze-media, johannes-christoph-moderegger*, maju-k, oliva4me, pav,
+  simone-b-events, sozietaet-schmidt-et-schmidt, vita-lernwerkstatt, wachholz-immobilien
+- **ohne Adresse (5):** gens-der-allianz, johannes-christoph-moderegger*, midifine-systems,
+  vita-lernwerkstatt, wachholz-immobilien
+
+*) = Entwurf (`status: entwurf`).

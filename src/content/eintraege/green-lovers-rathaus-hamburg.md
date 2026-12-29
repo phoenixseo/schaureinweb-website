@@ -13,6 +13,16 @@ stand: "2026-12-29"
 kurztext: "green lovers am Rathaus Hamburg – Salate, Bowls und Suppen im Frischekonzept."
 telefon: "040 66871130"
 email: "info@greenlovers.de"
+logo: "/logos/green-lovers.svg"
 ---
 
-Gesunde, köstliche und hochwertige Küche ist unsere absolute Leidenschaft. Wir freuen uns sehr, Dich bei uns im green lovers willkommen zu heißen! Erlebe ein innovatives Frischekonzept mit Fokus auf hochwertigen Salaten, individuellen Bowls, delikaten Suppen, knusprigen Panini, vitaminreichen Säften & Smoothies, erfrischenden Joghurts und köstlichen Desserts und kreativen Snacks.
+green lovers am Rathaus Hamburg liegt an der Kleinen Johannisstraße 8 in der Altstadt – der zweite Restaurants-Standort neben der HafenCity.
+
+## Das Angebot
+
+- **Salate, Bowls und Suppen** sowie saisonale Gerichte – schnell, frisch und so individuell wie der eigene Geschmack
+- **Panini, Säfte und Smoothies**, Joghurts, Desserts und kreative Snacks
+- **Zum Essen vor Ort oder zum Mitnehmen** – Speisekarten auf greenlovers.de
+- **Catering** für Meetings, Firmenfeiern und private Anlässe
+
+Telefon 040 66871130.
