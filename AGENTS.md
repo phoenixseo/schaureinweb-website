@@ -39,6 +39,16 @@ für schaureinweb.de (Mess-ID kommt von Frank) · **kein Featured mehr** (Feld u
 
 Raster abgestimmt 29.12.2026: 6 Sammelbranchen (§12) · „Eintrag vorschlagen“ entfällt ersatzlos.
 
+## Stand
+
+Phase 1 (Gerüst + Datenmodell) gebaut, Commit `b5fa559`. `npm run import` erzeugt aus
+`original/api/listings.json` die Content-Dateien (23 Einträge, 6 Branchen, 13 Orte);
+`npm run build` baut 50 Seiten. Danach sind `src/content/**` die Quelle.
+Astro-6-Seiten in `src/pages/`: Start, `/verzeichnis/` (Suche per JS), `/verzeichnis/<slug>/`,
+`/branchen/` + `/branchen/<slug>/`, `/orte/` + `/orte/<slug>/`, `/apps/`, `/impressum/`,
+`/datenschutz/`, `404`, `/index.json`.
+
 ## Offen
 
-Nur noch: GA4-Mess-ID des neuen Streams.
+Phase 2 (Content: Adressen 23/23 prüfen, Kurztexte, Logos) · Phase 3 (Redirects, Sitemap, GSC, GA4-Gate) ·
+Phase 4 (Deploy). GA4-Mess-ID des neuen Streams kommt von Frank.
