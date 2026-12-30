@@ -204,3 +204,9 @@ umzug-mega-aktiv, common-smartcard-e-v, gaststaette-erlenhof.
   vita-lernwerkstatt, wachholz-immobilien
 
 *) = Entwurf (`status: entwurf`).
+
+## Runde 6 — 30.12.2026: Moderegger gelöscht
+
+Johannes Christoph Moderegger (Person ohne Website, Ort oder Bild, Pro-bono-Buchprojekt 2000) ist auf
+Wunsch ganz entfernt: `src/content/eintraege/johannes-christoph-moderegger.md` gelöscht. Kein Entwurf mehr
+im Bestand. **58 Einträge-Dateien = 58 aktiv, 28 Orte, 6 Branchen, Sitemap 98 URLs.**
