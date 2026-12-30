@@ -11,9 +11,10 @@ telefon: "0451 122 4101"
 email: "kulturbuero@luebeck.de"
 website: "https://www.luebeck.de/de/stadtleben/kultur/kulturbuero/kulturbuero"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Kulturb\u00fcro der Hansestadt L\u00fcbeck \u2013 Kulturf\u00f6rderung, kulturelle Bildung, Kulturstrategie und eigene Veranstaltungen."
 logo: "/logos/kulturbuero-hansestadt-luebeck.png"
+netzwerk: "kulturbuero-hansestadt-luebeck"
 ---
 
 Das Kulturbüro der Hansestadt Lübeck ist die Anlaufstelle für das kulturelle Leben der Stadt – Schnittstelle zwischen Verwaltung, Kulturszene und Öffentlichkeit. Es fördert kreative Ideen, unterstützt Künstler:innen und Kulturinitiativen, setzt eigene Veranstaltungen um und entwickelt die Lübecker Kulturlandschaft weiter.

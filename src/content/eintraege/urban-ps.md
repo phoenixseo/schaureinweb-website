@@ -9,11 +9,12 @@ lat: 52.5869636
 lng: 13.3550533
 website: "https://urban-ps.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Medientechnik und Digital Signage aus Berlin – Displays, Kiosksysteme und Content."
 telefon: "030 20614488"
 email: "orders@urban-ps.de"
 logo: "/logos/urban-ps.png"
+netzwerk: "urban-ps"
 ---
 
 Du hast die Idee.

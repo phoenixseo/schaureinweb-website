@@ -10,10 +10,11 @@ lng: 11.8036765
 telefon: "08106 303780"
 website: "https://www.bgmrg.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Bayerischer Glas- und Metallbau Rolf Grimm – Terrassendächer, Vordächer, Jalousien und Markisen aus Vaterstetten."
 email: "info@bgmrg.de"
 logo: "/logos/bgmrg.svg"
+netzwerk: "bgmrg"
 ---
 
 Bayerischer Glas- und Metallbau Rolf Grimm

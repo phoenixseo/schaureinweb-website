@@ -8,8 +8,9 @@ adresse:
 lat: 48.4052114
 lng: 11.4789958
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Mitbring-Service von Ren\u00e9 Scharfe: Dinge durch Menschen mitbringen lassen, die ohnehin unterwegs sind."
+netzwerk: "einfach-mitbringen"
 ---
 
 Einfach-Mitbringen ist die Idee von René Scharfe aus Petershausen: Wer etwas aus der Ferne braucht, lässt es von Menschen mitbringen, die sowieso am Zielort vorbeikommen.

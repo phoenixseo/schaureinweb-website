@@ -7,10 +7,11 @@ adresse:
   plz: "57074"
 lat: 50.8746407
 lng: 8.0631713
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Alles für Dein Indoor-Grow Erlebnis: Komplett-Ausrüstung zum Ziehen von Pflanzen im Wohnbereich."
 status: "aktiv"
 logo: "/logos/freddys-gartenbedarf.webp"
+netzwerk: "freddys-gartenbedarf"
 ---
 
 Alles für das Indoor-Grow-Erlebnis: Komplett-Ausrüstung zum Ziehen von Pflanzen im Wohnbereich – für den eigenen kleinen Garten mit den Nutzpflanzen der Wahl.

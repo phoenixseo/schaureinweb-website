@@ -4,9 +4,10 @@ branchen: ["einkaufen"]
 ort: "hamburg"
 telefon: "040 600 138 95"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Hersteller und Produzent von Karaoke-Playbacks aus Hamburg."
 logo: "/logos/midifine-systems.jpg"
+netzwerk: "midifine-systems"
 ---
 
 Midifine Systems ist ein Hamburger Anbieter für Karaoke-Playbacks. Das Unternehmen von Gabriel Simion produzierte die Playback-Titel selbst – also Musikspuren ohne Gesang, zu denen man mitsingen kann.

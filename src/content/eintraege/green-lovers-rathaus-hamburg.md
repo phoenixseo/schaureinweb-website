@@ -9,11 +9,12 @@ lat: 53.5495947
 lng: 9.9936419
 website: "https://greenlovers.de"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "green lovers am Rathaus Hamburg – Salate, Bowls und Suppen im Frischekonzept."
 telefon: "040 66871130"
 email: "info@greenlovers.de"
 logo: "/logos/green-lovers.svg"
+netzwerk: "green-lovers"
 ---
 
 green lovers am Rathaus Hamburg liegt an der Kleinen Johannisstraße 8 in der Altstadt – der zweite Restaurants-Standort neben der HafenCity.

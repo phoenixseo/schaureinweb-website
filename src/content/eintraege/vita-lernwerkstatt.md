@@ -3,8 +3,9 @@ name: "Vita-Lernwerkstatt"
 branchen: ["freizeit-bildung"]
 ort: "zuerich"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Vita-Lernwerkstatt \u2013 Lernwerkstatt von Tina Lopane in Z\u00fcrich."
+netzwerk: "vita-lernwerkstatt"
 ---
 
 Die Vita-Lernwerkstatt ist die Lernwerkstatt von Tina Lopane mit Sitz in Zürich.

@@ -10,8 +10,9 @@ lng: 10.6582325
 telefon: "0451 98 90 1748"
 website: "https://hanseatic-stock-publishing.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Investor-Relations- und Public-Relations-Dienstleister f\u00fcr Finanzthemen aus L\u00fcbeck."
+netzwerk: "hanseatic-stock-publishing"
 ---
 
 Die hanseatic stock publishing UG (haftungsbeschränkt) ist in Lübeck ansässig und arbeitet im Umfeld von Finanzkommunikation und Investor Relations. Laut Handelsregister übernimmt sie insbesondere Investor-Relations- und Public-Relations-Aufgaben für Unternehmen der Finanzbranche.

@@ -210,3 +210,22 @@ umzug-mega-aktiv, common-smartcard-e-v, gaststaette-erlenhof.
 Johannes Christoph Moderegger (Person ohne Website, Ort oder Bild, Pro-bono-Buchprojekt 2000) ist auf
 Wunsch ganz entfernt: `src/content/eintraege/johannes-christoph-moderegger.md` gelöscht. Kein Entwurf mehr
 im Bestand. **58 Einträge-Dateien = 58 aktiv, 28 Orte, 6 Branchen, Sitemap 98 URLs.**
+
+## Runde 7 — 30.12.2026: Link auf die PHOENIXSEO-Netzwerkseite
+
+Neues optionales Frontmatter-Feld `netzwerk` (Slug des Eintrags unter `phoenixseo.de/network/`).
+Auf der Detailseite erscheint unter dem Kontaktkasten der Link „Profil bei PHOENIXSEO ansehen ↗"
+(`https://phoenixseo.de/network/<slug>/`, `target="_blank"`, dazu `sameAs` im LocalBusiness-JSON-LD).
+Karten und Listen bleiben unverändert; `index.json` unverändert.
+
+- Gesetzt bei **53 von 57** Einträgen. Abweichende Slugs: `arbeitssicherheit-schoendienst` → `as-schoendienst`,
+  `de-pack-gmbh-co-kg` → `de-pack`, `green-lovers-catering` / `-hafencity-hamburg` / `-rathaus-hamburg` →
+  `green-lovers`, `springer-verlag-gmbh` → `springer`.
+- Ohne Link: `brohl-copy-und-print-gmbh`, `gaststaette-erlenhof`, `gens-der-allianz` (keine Netzwerkseite),
+  und `phoenixseo` selbst (Selbstlink weggelassen).
+- `stand` der geänderten Einträge auf 2026-12-30 gesetzt.
+- Grund (Frank): schaureinweb.de hat keinen Neutralitäts- oder SEO-Anspruch; der Link nützt phoenixseo.de und
+  ist für Besucher eine mögliche Informationsquelle.
+- Prüfung: Build 99 Seiten, Gate 98/0, Sitemap 98 URLs; Detailseite mit Link (BalticSoft) und ohne Link
+  (Brohl, PHOENIXSEO) im gebauten HTML geprüft; Screenshot BalticSoft: Link sitzt sauber unter „Alle Einträge".
+

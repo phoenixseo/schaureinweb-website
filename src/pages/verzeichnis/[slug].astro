@@ -20,6 +20,7 @@ const ort = (await alleOrte()).find((o) => o.id === d.ort);
 const ortData = ort?.data;
 const ui = getBranchUi(branchen[0]?.id ?? '');
 const hasBody = Boolean(entry.body && entry.body.trim().length > 0);
+const netzwerkUrl = d.netzwerk ? `https://phoenixseo.de/network/${d.netzwerk}/` : undefined;
 
 const addressLines = [
   d.adresse?.strasse,
@@ -48,6 +49,7 @@ const jsonld = {
   ...(d.telefon ? { telephone: d.telefon } : {}),
   ...(d.email ? { email: d.email } : {}),
   ...(d.website ? { url: d.website } : {}),
+  ...(netzwerkUrl ? { sameAs: netzwerkUrl } : {}),
   ...(d.lat != null && d.lng != null
     ? { geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng } }
     : {}),
@@ -141,6 +143,13 @@ const jsonld = {
         <p class="mt-2">
           <a class="font-semibold text-accent-dark hover:underline" href="/verzeichnis/">← Alle Einträge</a>
         </p>
+        {netzwerkUrl && (
+          <p class="mt-2">
+            <a class="font-semibold text-accent-dark hover:underline" href={netzwerkUrl} target="_blank" rel="noopener">
+              Profil bei PHOENIXSEO ansehen ↗
+            </a>
+          </p>
+        )}
       </div>
     </aside>
   </section>

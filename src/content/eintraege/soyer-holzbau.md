@@ -10,10 +10,11 @@ lng: 12.0076723
 telefon: "08092 256340"
 website: "https://www.soyer-holzbau.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Holzbau aus Ebersberg seit 1991 – Balkone, Carports, Terrassen und mehr."
 email: "info@soyer-holzbau.de"
 logo: "/logos/soyer-holzbau.svg"
+netzwerk: "soyer-holzbau"
 ---
 
 Mit Soyer Holzbau zu Ihrem Traumbalkon!

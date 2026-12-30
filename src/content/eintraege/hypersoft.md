@@ -11,9 +11,10 @@ telefon: "040 66905100"
 email: "info@hypersoft.de"
 website: "https://hypersoft.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Kassensysteme f\u00fcr die Gastronomie \u2013 ePOS, Plattform, Payment und Service von Hypersoft in Hamburg."
 logo: "/logos/hypersoft.svg"
+netzwerk: "hypersoft"
 ---
 
 Hypersoft ist ein Hamburger Softwarehaus für Gastronomie-Kassensysteme. Seit über 30 Jahren entwickelt und vertreibt das Unternehmen Lösungen für Bestellung, Abrechnung und Betriebssteuerung in Restaurants, Hotels und anderen gastronomischen Betrieben.

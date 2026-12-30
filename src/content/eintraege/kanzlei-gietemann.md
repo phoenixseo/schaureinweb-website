@@ -10,10 +10,11 @@ lng: 10.1485908
 telefon: "040 47193847"
 website: "https://kanzlei-gietemann.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Rechtsanwalt Oliver Gietemann in Hamburg – Schwerpunkte Arbeits-, Miet-, Immobilien- und Maklerrecht."
 email: "info@kanzlei-gietemann.de"
 logo: "/logos/kanzlei-gietemann.svg"
+netzwerk: "kanzlei-gietemann"
 ---
 
 Die Kanzlei Gietemann ist die Kanzlei von Rechtsanwalt Oliver Gietemann am Lottbeker Platz 11 in Hamburg-Bergedorf. Sein Slogan: „Ich setze Ihr Recht für Sie durch.“

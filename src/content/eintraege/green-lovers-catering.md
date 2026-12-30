@@ -9,11 +9,12 @@ lat: 53.5495947
 lng: 9.9936419
 website: "https://greenlovers.de/catering/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Gesundes Catering für Meetings, Firmenfeiern und Events in Hamburg – nachhaltig und vielfältig."
 telefon: "040 66871133"
 email: "info@greenlovers.de"
 logo: "/logos/green-lovers.svg"
+netzwerk: "green-lovers"
 ---
 
 green lovers Catering beliefert Unternehmen und private Anlässe in Hamburg mit frischer, gesunder Küche – nachhaltig und mit unkomplizierter Planung.

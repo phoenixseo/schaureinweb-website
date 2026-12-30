@@ -11,9 +11,10 @@ telefon: "0771 920 317 40"
 email: "info@as-schoendienst.de"
 website: "https://www.as-schoendienst.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Arbeitssicherheit, Brandschutz, Explosionsschutz und UVV-Pr\u00fcfungen aus H\u00fcfingen \u2013 dazu die AS-Akademie f\u00fcr Schulungen."
 logo: "/logos/arbeitssicherheit-schoendienst.svg"
+netzwerk: "as-schoendienst"
 ---
 
 Arbeitssicherheit Schöndienst ist ein Ingenieurbüro aus Hüfingen, das Betriebe rund um Arbeitsschutz, Brandschutz und Explosionsschutz berät und die vorgeschriebenen Prüfungen übernimmt. Gegründet wurde das Unternehmen 2014 von Martin Schöndienst; heute sitzt es an der Ziegeleschle in Hüfingen.

@@ -10,8 +10,9 @@ lng: 10.5604603
 telefon: "04523 201331"
 email: "info@simonebevents.de"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Tanz, Fitness und Coaching von Simone Breitzke \u2013 Simone B. Events in Malente."
+netzwerk: "simone-b-events"
 ---
 
 Simone B. Events ist das Angebot von Simone Breitzke in Malente: Tanz, Fitness und Coaching.

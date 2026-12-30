@@ -11,9 +11,10 @@ telefon: "040 807 921 10"
 email: "walkthisway@walkingbrands.de"
 website: "https://walkingbrands.de/de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Die Experience Company \u2013 Strategie, Konzept und Brand-Aktivierungen f\u00fcr Marken und Erlebnisse aus Hamburg."
 logo: "/logos/walking-brands.png"
+netzwerk: "walking-brands"
 ---
 
 Walking Brands ist eine Agentur aus Hamburg, die sich selbst „Die Experience Company“ nennt. Sie entwickelt Strategien und Konzepte, inszeniert Marken und baut Erlebnisse, die über Kampagnen und Live-Formate spürbar werden.

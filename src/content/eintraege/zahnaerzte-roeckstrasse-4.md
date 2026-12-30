@@ -11,9 +11,10 @@ telefon: "0451 39 73 677"
 email: "zahnaerzte@roeckstrasse4.de"
 website: "https://zahnaerzte-luebeck.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Zahnarztpraxis Dr. Clausen & Partner in L\u00fcbeck \u2013 Implantate, \u00c4sthetik, Prophylaxe und Behandlung f\u00fcr Angstpatienten."
 logo: "/logos/zahnaerzte-roeckstrasse-4.webp"
+netzwerk: "zahnaerzte-roeckstrasse-4"
 ---
 
 Unter der Adresse Roeckstraße 4 in Lübeck praktizieren Dr. med. dent. Klaus-Peter Clausen, Dr. med. dent. Stefanie Clausen-Kestermann und Dr. med. dent. Jan-Ole Clausen als Zahnarztpraxis Dr. Clausen & Partner.

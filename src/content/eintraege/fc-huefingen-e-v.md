@@ -9,11 +9,12 @@ lat: 47.9241002
 lng: 8.4769549
 website: "https://fc-huefingen.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Fußballverein in Hüfingen (Baden-Württemberg)."
 telefon: "0170 5779877"
 email: "info@fc-huefingen.de"
 logo: "/logos/fc-huefingen-e-v.svg"
+netzwerk: "fc-huefingen-e-v"
 ---
 
 Der FC Hüfingen e.V. ist ein Fußballverein in Hüfingen im Schwarzwald-Baar-Kreis. Sein Leitspruch auf der Website: „Gemeinschaft. Spass. Tradition.“

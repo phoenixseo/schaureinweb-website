@@ -10,9 +10,10 @@ lng: 10.6833243
 email: "info@sozietaet-schmidt.de"
 website: "https://www.sozietaet-schmidt.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Rechtsanwaltssozietät in Lübeck – Datenschutzrecht, Vertragsgestaltung und Geheimnisschutz."
 telefon: "04503 7079506"
+netzwerk: "sozietaet-schmidt-et-schmidt"
 ---
 
 - Datenschutzrecht und -management

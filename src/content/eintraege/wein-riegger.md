@@ -11,9 +11,10 @@ telefon: "07721 70984"
 email: "wein@wein-riegger.de"
 website: "https://www.wein-riegger.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Wein- und Spirituosenhandel seit 1880 \u2013 Wein, Whisky, Sekt und Spirituosen aus Villingen-Schwenningen."
 logo: "/logos/wein-riegger.svg"
+netzwerk: "wein-riegger"
 ---
 
 Wein-Riegger ist ein Weinhaus mit langer Tradition: 1880 in Villingen-Schwenningen gegründet, wird das Unternehmen inzwischen von Christopher und Sebastian Lauinger geführt. Zum Angebot gehören ein Fachgeschäft mit Verkostungen und ein Online-Shop.

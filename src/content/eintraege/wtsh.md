@@ -11,9 +11,10 @@ telefon: "0431 66 66 6-0"
 email: "info@wtsh.de"
 website: "https://wtsh.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Wirtschaftsf\u00f6rderung und Technologietransfer Schleswig-Holstein \u2013 Beratung, F\u00f6rderprogramme und Au\u00dfenwirtschaft aus Kiel."
 logo: "/logos/wtsh.webp"
+netzwerk: "wtsh"
 ---
 
 Die WTSH – Wirtschaftsförderung und Technologietransfer Schleswig-Holstein GmbH ist die Wirtschaftsförderungsgesellschaft des Landes mit Sitz in Kiel. Sie berät Unternehmen, fördert Innovationen und unterstützt den Standort Schleswig-Holstein.

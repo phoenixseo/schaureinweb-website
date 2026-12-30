@@ -11,9 +11,10 @@ telefon: "0451 20 990 42"
 email: "info@ms-reifencenter.de"
 website: "https://www.ms-reifencenter.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Freie Meisterwerkstatt und Reifenfachhandel in Stockelsdorf \u2013 Reifen, Felgen, Inspektion, T\u00dcV und Reparaturen."
 logo: "/logos/ms-reifencenter.webp"
+netzwerk: "ms-reifencenter"
 ---
 
 MS-Reifencenter in Stockelsdorf bei Lübeck ist freie Meisterwerkstatt und Reifenfachhandel in einem. Das Team ist seit über 15 Jahren im Reifengeschäft tätig und bringt mehr als 25 Jahre Motorsport-Erfahrung mit.

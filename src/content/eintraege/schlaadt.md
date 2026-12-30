@@ -11,9 +11,10 @@ telefon: "06726 803 0"
 email: "info@schlaadt.de"
 website: "https://www.schlaadt.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Hersteller von Formteilen und Zuschnitten aus EPS, EPP und Sondersch\u00e4umen \u2013 Schlaadt sch\u00fctzt und isoliert aus Lorch am Rhein."
 logo: "/logos/schlaadt.png"
+netzwerk: "schlaadt"
 ---
 
 Die Schlaadt GmbH aus Lorch am Rhein ist Hersteller von Formteilen und Zuschnitten aus Styropor® (EPS), EPP und Sonderschäumen. Das Unternehmen fertigt an vier nationalen Standorten und in einem Werk in den USA.

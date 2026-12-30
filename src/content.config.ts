@@ -19,6 +19,7 @@ const eintraege = defineCollection({
     telefon: z.string().min(1).optional(),
     email: z.string().email().optional(),
     website: z.string().url().optional(),
+    netzwerk: z.string().min(1).optional(),
     logo: z.string().min(1).optional(),
     tags: z.array(z.string().min(1)).default([]),
     status: z.enum(['aktiv', 'entwurf', 'archiviert']).default('aktiv'),

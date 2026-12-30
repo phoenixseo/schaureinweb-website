@@ -11,8 +11,9 @@ telefon: "0451 9299 42 19"
 email: "kontakt@maju-k.de"
 website: "https://maju-k.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Schnelle, sichere Websites f\u00fcr kleine und mittlere Unternehmen \u2013 statisches HTML ohne CMS, barrierefrei und f\u00fcr SEO wie KI-Suche gebaut, aus L\u00fcbeck."
+netzwerk: "maju-k"
 ---
 
 Maju.K ist die Website-Werkstatt von Mareike J. Klein in Lübeck. Sie baut statische Websites für kleine und mittlere Unternehmen: Jede Seite liegt fertig auf dem Server – ohne Datenbank und ohne CMS, dafür schnell und mit wenig Angriffsfläche.

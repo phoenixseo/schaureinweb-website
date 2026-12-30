@@ -11,9 +11,10 @@ telefon: "0172 4031282"
 email: "ludwig.vogel@vogel-advisors.com"
 website: "https://www.vogel-advisors.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Vogel Real Estate Advisors \u2013 Managementberatung, M&A und Assetmanagement rund um Immobilien in Hamburg."
 logo: "/logos/vogel-advisors.svg"
+netzwerk: "vogel-advisors"
 ---
 
 Vogel Advisors – formal Vogel Real Estate Advisors GmbH – ist die Hamburger Beratung von Dr. Ludwig Vogel rund um Immobilien und Unternehmensgeschäfte.

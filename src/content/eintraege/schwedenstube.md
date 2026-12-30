@@ -11,9 +11,10 @@ telefon: "0160 93471928"
 email: "info@schwedenstube.de"
 website: "https://schwedenstube.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Unabh\u00e4ngiges Schweden-Portal seit 2002: Ferienh\u00e4user, F\u00e4hrverbindungen, Reiseberichte und Schwedenladen."
 logo: "/logos/schwedenstube.png"
+netzwerk: "schwedenstube"
 ---
 
 Die Schwedenstube ist ein unabhängiges Portal rund um Schweden und Skandinavien, seit 2002 von Karsten Piel in Lübeck betrieben. Es richtet sich an Schweden-Fans – ob für den nächsten Urlaub, die Auswanderung oder einfach zum Stöbern.

@@ -11,9 +11,10 @@ telefon: "040 23 68 75 0"
 email: "info@ludwig-paehlke.de"
 website: "https://ludwig-paehlke.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Personalberatung, Personalvermittlung und Zeitarbeit im Gro\u00dfraum Hamburg."
 logo: "/logos/ludwig-paehlke.svg"
+netzwerk: "ludwig-paehlke"
 ---
 
 Ludwig & Pählke Personalservice ist ein Hamburger Personaldienstleister am Hammer Steindamm. Seit über zehn Jahren vermittelt das Team Fachkräfte und Führungspersonal für Unternehmen im Großraum Hamburg und berät Arbeitssuchende rund um Karriere und Bewerbung.

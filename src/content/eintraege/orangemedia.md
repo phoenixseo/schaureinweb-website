@@ -11,9 +11,10 @@ telefon: "040 226 372-0"
 email: "info@orangemedia.de"
 website: "https://orangemedia.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Agenturgruppe f\u00fcr E-Mail-Marketing, Leadgenerierung und Content-Marketing \u2013 Orange Media aus Hamburg."
 logo: "/logos/orangemedia.webp"
+netzwerk: "orangemedia"
 ---
 
 Orange Media ist eine Hamburger Agenturgruppe für digitales Marketing. 1993 gründete die Agenturholding mit dem CARE Verlag ihr erstes Unternehmen; heute liegt der Schwerpunkt auf E-Mail-Marketing, Leadgenerierung und Content-Marketing.

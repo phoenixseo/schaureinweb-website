@@ -11,9 +11,10 @@ telefon: "0451 609 90 30"
 email: "info@aph-luebeck.de"
 website: "https://www.aph-luebeck.de/de"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "St\u00e4dtische Senior:InnenEinrichtungen der Hansestadt L\u00fcbeck \u2013 vollstation\u00e4re Pflege, Kurzzeitpflege, Betreutes Wohnen und Regenbogenpflege."
 logo: "/logos/sie-der-hansestadt-luebeck.png"
+netzwerk: "sie-der-hansestadt-luebeck"
 ---
 
 Die Senior:InnenEinrichtungen (SIE) der Hansestadt Lübeck sind ein gemeinnütziger, konfessionsunabhängiger Eigenbetrieb der Stadt. Im Mittelpunkt steht die individuell optimale Pflege, Betreuung und Versorgung pflegebedürftiger älterer Menschen – nicht die Gewinnerzielung.

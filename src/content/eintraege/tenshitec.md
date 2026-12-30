@@ -11,9 +11,10 @@ telefon: "08452 30 63 68 0"
 email: "kontakt@tenshitec.de"
 website: "https://www.tenshitec.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Individuelle Software-Entwicklung, Webdesign und Support f\u00fcr Gewerbebetriebe \u2013 TenshiTec in Geisenfeld."
 logo: "/logos/tenshitec.webp"
+netzwerk: "tenshitec"
 ---
 
 Die TenshiTec UG (haftungsbeschränkt) in Geisenfeld entwickelt Software und Websites für Gewerbebetriebe aller Art. Inhaber Frederick Abele blickt auf mehr als 15 Jahre Erfahrung zurück.

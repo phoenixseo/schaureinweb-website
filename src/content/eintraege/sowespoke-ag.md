@@ -11,9 +11,10 @@ telefon: "02841 781 40 90"
 email: "info@sowespoke.com"
 website: "https://sowespoke.com/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "SWS Alliance \u2013 Microsoft Ads f\u00fcr Agenturen, mit LinkedIn-basiertem Targeting und Partnermodell (SWS Coins)."
 logo: "/logos/sowespoke-ag.webp"
+netzwerk: "sowespoke-ag"
 ---
 
 Die SOWESPOKE AG aus Moers bündelt die Plattformen und den Support der SWS Alliance – eines Partnernetzwerks für Agenturen, die mit Microsoft Ads arbeiten. Für Agenturen zählt vor allem ein Vorteil von Microsoft Ads: Kampagnen lassen sich gezielt an LinkedIn-Profile und damit an Branchen, Firmen und Job-Funktionen ausspielen.

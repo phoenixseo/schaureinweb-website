@@ -9,11 +9,12 @@ lat: 53.5562932
 lng: 9.9695965
 website: "https://dock11.com"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Virtual-Production-Filmstudio mit Greenscreen im Medienbunker St. Pauli, Hamburg."
 telefon: "040 303 95 93-0"
 email: "info@dock11.com"
 logo: "/logos/dock11.png"
+netzwerk: "dock11"
 ---
 
 DOCK11 (DFP DOCK11 GmbH) ist ein Virtual-Production-Filmstudio mit Greenscreen im Medienbunker St. Pauli in Hamburg, Feldstraße 66, 4. Obergeschoss.

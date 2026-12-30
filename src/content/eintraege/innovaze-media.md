@@ -8,8 +8,9 @@ adresse:
 lat: 48.6916531
 lng: 9.1609488
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Medientechnik f\u00fcr Konferenz- und Videotechnik, 3D-Visualisierungen und B\u00fchnen-Management aus Leinfelden-Echterdingen."
+netzwerk: "innovaze-media"
 ---
 
 INNOVAZE MEDIA war ein Medientechnik-Unternehmen mit Sitz in Leinfelden-Echterdingen. Es entstand 2023 aus dem operativen Geschäft der Amptown Company System GmbH und übernahm deren Medientechnik.

@@ -11,9 +11,10 @@ telefon: "0221 67 78 67 0"
 email: "info@servicevalue.de"
 website: "https://servicevalue.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Rating- und Rankingagentur f\u00fcr Kundenorientierung \u2013 Studien, Tests und G\u00fctesiegel aus K\u00f6ln."
 logo: "/logos/servicevalue.svg"
+netzwerk: "servicevalue"
 ---
 
 Die ServiceValue GmbH aus Köln ist eine Rating- und Rankingagentur für Kundenorientierung. Sie entwickelt Instrumente für das Qualitätsmarketing, untersucht das Relationship Management von Unternehmen und zeichnet Best Practices mit Gütesiegeln aus.

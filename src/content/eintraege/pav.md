@@ -11,8 +11,9 @@ telefon: "04154 799 0"
 email: "info@pav.de"
 website: "https://www.pav.de/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "PAV ist Komplettanbieter f\u00fcr Druckproduktionen, Karten, Mailings und Software \u2013 Familienunternehmen in L\u00fctjensee."
+netzwerk: "pav"
 ---
 
 PAV – die Paul Albrechts Verlag GmbH und die PAV Card GmbH – ist ein Familienunternehmen aus Lütjensee in Schleswig-Holstein. Der Komplettanbieter verbindet Druckproduktionen, Karten, Direktmarketing und Software aus einer Hand.

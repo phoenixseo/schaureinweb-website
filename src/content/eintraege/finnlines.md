@@ -11,9 +11,10 @@ telefon: "0451 1507 0"
 email: "info.de@finnlines.com"
 website: "https://www.finnlines.com/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "F\u00e4hren und Fracht in der Ostsee \u2013 Finnlines Deutschland GmbH in L\u00fcbeck."
 logo: "/logos/finnlines.webp"
+netzwerk: "finnlines"
 ---
 
 Finnlines ist eine Reederei für Passagier- und Frachtverkehr in der Ostsee und gehört zur italienischen Grimaldi-Gruppe. Die Deutschland-Zentrale liegt an der Einsiedelstraße in Lübeck, der Konzernsitz in Helsinki.

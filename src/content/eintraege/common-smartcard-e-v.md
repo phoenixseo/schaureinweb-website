@@ -9,11 +9,12 @@ lat: 48.413007
 lng: 13.3279203
 website: "https://common-smartcard.org/"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Verein zur Förderung einheitlicher Datenstrukturen bei RFID-Karten (openCashfile) mit Sitz in Pocking."
 telefon: "08531 41 00 207"
 email: "info@common-smartcard.org"
 logo: "/logos/common-smartcard-e-v.png"
+netzwerk: "common-smartcard-e-v"
 ---
 
 Der Verein – offiziell Industrieverband für einheitliche Smartcard-Lösungen e. V. – fördert einheitliche Standards, insbesondere Datenstrukturen, bei RFID-Anwendungen. Die Kartenstruktur openCashfile (oCF) ermöglicht es Kartenherstellern, Kartenleserherstellern, Kassenherstellern, Automatenherstellern und Softwareentwicklern, auf derselben Datenbasis zu arbeiten. Das schafft Transparenz und Investitionssicherheit für die Anwender.

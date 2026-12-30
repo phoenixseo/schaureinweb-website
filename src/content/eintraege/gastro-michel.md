@@ -9,11 +9,12 @@ lat: 53.5751115
 lng: 9.9696558
 website: "https://www.gastro-michel.de"
 status: "aktiv"
-stand: "2026-12-29"
+stand: "2026-12-30"
 kurztext: "Michael Knipp (Gastro-Michel) – B2B-Handel für Gastronomiebedarf und Profi-Geräte in Hamburg."
 telefon: "040 430 92 110"
 email: "info@gastro-michel.de"
 logo: "/logos/gastro-michel.webp"
+netzwerk: "gastro-michel"
 ---
 
 Gastro-Michel ist die Gastro-Michel GmbH am Kaiser-Friedrich-Ufer 13 in Hamburg. Michael Knipp – besser bekannt als Gastro-Michel – ist Betreiber mehrerer Gastronomie-Shops (B2B) im deutschsprachigen Raum. Der Onlineshop und Fachhandel deckt Gastronomie- und Gewerbebedarf ab.
