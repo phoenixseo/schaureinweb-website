@@ -215,7 +215,7 @@ im Bestand. **58 Einträge-Dateien = 58 aktiv, 28 Orte, 6 Branchen, Sitemap 98 U
 
 Neues optionales Frontmatter-Feld `netzwerk` (Slug des Eintrags unter `phoenixseo.de/network/`).
 Auf der Detailseite erscheint unter dem Kontaktkasten der Link „Profil bei PHOENIXSEO ansehen ↗"
-(`https://phoenixseo.de/network/<slug>/`, `target="_blank"`, dazu `sameAs` im LocalBusiness-JSON-LD).
+(`https://phoenixseo.de/network/<slug>`, `target="_blank"`, dazu `sameAs` im LocalBusiness-JSON-LD).
 Karten und Listen bleiben unverändert; `index.json` unverändert.
 
 - Gesetzt bei **53 von 57** Einträgen. Abweichende Slugs: `arbeitssicherheit-schoendienst` → `as-schoendienst`,

@@ -20,7 +20,7 @@ const ort = (await alleOrte()).find((o) => o.id === d.ort);
 const ortData = ort?.data;
 const ui = getBranchUi(branchen[0]?.id ?? '');
 const hasBody = Boolean(entry.body && entry.body.trim().length > 0);
-const netzwerkUrl = d.netzwerk ? `https://phoenixseo.de/network/${d.netzwerk}/` : undefined;
+const netzwerkUrl = d.netzwerk ? `https://phoenixseo.de/network/${d.netzwerk}` : undefined;
 
 const addressLines = [
   d.adresse?.strasse,
