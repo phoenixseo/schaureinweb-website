@@ -185,8 +185,7 @@ umzug-mega-aktiv, common-smartcard-e-v, gaststaette-erlenhof.
   Festpreis-Garantie); Impressum nennt als Inhaberin Tonika Todorova (Register: Daniel Dimitrov),
   Adresse Seminarweg 2, 23909 Ratzeburg bestätigt. Kurztext/Langtext angepasst.
 
-**Status:** Freddys Gartenbedarf wieder `entwurf` (Shopify meldet „Store unavailable", Website tot);
-damit 56 aktive Einträge, 2 Entwürfe, 27 Orte, Sitemap 96 URLs.
+**Status:** Freddys Gartenbedarf bleibt `aktiv` (Franks Entscheidung: auch inaktive Betriebe bleiben gelistet; der Langtext nennt den nicht erreichbaren Shop). Damit 57 aktive Einträge, 1 Entwurf (Johannes Christoph Moderegger), 28 Orte, Sitemap 97 URLs.
 
 **Weiter offen (Stand nach Runde 5):**
 
