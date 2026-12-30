@@ -3,21 +3,57 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { siteName, siteDescription, ga4Id } from '../data/site';
+import { siteName, siteDescription, siteUrl, ga4Id } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
   active?: string;
   noindex?: boolean;
+  schema?: Record<string, unknown>[];
 }
 const {
   title = `${siteName} – Branchen und Orte`,
   description = siteDescription,
   active,
   noindex = false,
+  schema = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: siteName,
+      description: siteDescription,
+      inLanguage: 'de',
+      publisher: { '@id': `${siteUrl}/#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: siteName,
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/favicon.svg`,
+      founder: {
+        '@type': 'Person',
+        name: 'Frank Pfabigan',
+        sameAs: 'https://phoenixseo.de/network/phoenixseo',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        telephone: '+49 451 7020358',
+        email: 'info@phoenixseo.de',
+        availableLanguage: 'de',
+      },
+    },
+    ...schema,
+  ],
+};
 const nav = [
   { href: '/verzeichnis/', label: 'Verzeichnis', key: 'verzeichnis' },
   { href: '/branchen/', label: 'Branchen', key: 'branchen' },
@@ -33,6 +69,7 @@ const nav = [
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   {noindex && <meta name="robots" content="noindex">}
   <meta property="og:type" content="website">
   <meta property="og:title" content={title}>

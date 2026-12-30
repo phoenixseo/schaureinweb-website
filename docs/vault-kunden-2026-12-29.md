@@ -229,3 +229,23 @@ Karten und Listen bleiben unverändert; `index.json` unverändert.
 - Prüfung: Build 99 Seiten, Gate 98/0, Sitemap 98 URLs; Detailseite mit Link (BalticSoft) und ohne Link
   (Brohl, PHOENIXSEO) im gebauten HTML geprüft; Screenshot BalticSoft: Link sitzt sauber unter „Alle Einträge".
 
+## Runde 8 — 30.12.2026: JSON-LD ausgebaut, /sitemap.xml als Alias
+
+Reaktion auf Hostingers KI-Sichtbarkeits-Score (34/100). Die Kriterien zu llms.txt, MCP-Serverkarte, WebMCP,
+Markdown-Antworten, Link-Header und Content-Signal bewusst nicht umgesetzt (experimentell bzw. ohne Beleg,
+für ein Verzeichnis ohne Agenten-Tools unpassend). Umgesetzt sind die belastbaren Standardpunkte:
+
+- `src/layouts/Base.astro`: eine JSON-LD `@graph` pro Seite mit `WebSite` (`#website`) und `Organization`
+  (`#organization`, mit `founder` Frank Pfabigan → `sameAs` phoenixseo.de/network/phoenixseo, `contactPoint`
+  Telefon/Mail aus dem Impressum). Neue Prop `schema` für seitenbezogene Knoten.
+- `src/lib/schema.ts`: Builder `breadcrumbLd`, `itemListLd`, `collectionPageLd`, `absUrl`.
+- Detailseiten: `LocalBusiness` (Adresse, Geo, Telefon, E-Mail, Website, `sameAs` Netzwerkprofil, neue `@id`)
+  wandert in den `@graph`, dazu `BreadcrumbList`.
+- Startseite: `WebPage` + `ItemList` (Branchen und Orte). `/apps/`: `CollectionPage` + `ItemList` der neun Apps.
+- `/verzeichnis/`, `/branchen/`, `/branchen/<id>/`, `/orte/`, `/orte/<id>/`: `CollectionPage` + `ItemList`
+  der gelisteten Seiten + `BreadcrumbList`.
+- `/sitemap.xml` (`src/pages/sitemap.xml.ts`): Alias mit demselben Sitemap-Index wie `sitemap-index.xml`;
+  `robots.txt` nennt jetzt beide (sitemap-index.xml und sitemap.xml).
+- Prüfung: Build 99 Seiten, Gate 98/0, Sitemap 98 URLs; JSON-LD aus dem gebauten HTML geparst, Typen pro
+  Seitentyp kontrolliert (WebSite, Organization, WebPage/CollectionPage/LocalBusiness, ItemList, BreadcrumbList).
+

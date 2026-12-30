@@ -5,6 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import { aktiveEintraege, alleBranchen, alleOrte } from '../../lib/data';
 import { getBranchUi } from '../../data/branchUi';
+import { breadcrumbLd, collectionPageLd, itemListLd } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const [branchen, eintraege] = await Promise.all([alleBranchen(), aktiveEintraege()]);
@@ -17,6 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { branche, eintraege } = Astro.props;
+const crumbs = [{ href: '/', label: 'Start' }, { href: '/branchen/', label: 'Branchen' }, { label: branche.data.name }];
 const ui = getBranchUi(branche.id);
 const orte = await alleOrte();
 const orteImBereich = [...new Set(eintraege.map((e) => e.data.ort).filter((x): x is string => Boolean(x)))]
@@ -27,10 +29,19 @@ const orteImBereich = [...new Set(eintraege.map((e) => e.data.ort).filter((x): x
   title={`${branche.data.name} – SchaureinWeb`}
   description={`${branche.data.name}: ${eintraege.length} Anbieter im Verzeichnis von SchaureinWeb, sortiert nach Orten.`}
   active="branchen"
+  schema={[
+    collectionPageLd({
+      path: `/branchen/${branche.id}/`,
+      name: branche.data.name,
+      description: `${branche.data.name}: ${eintraege.length} Anbieter im Verzeichnis von SchaureinWeb, sortiert nach Orten.`,
+    }),
+    itemListLd(eintraege.map((e) => ({ href: `/verzeichnis/${e.id}/`, name: e.data.name }))),
+    breadcrumbLd(crumbs),
+  ]}
 >
   <header class="border-b border-line bg-white">
     <div class="mx-auto max-w-6xl px-5 py-10 md:py-14">
-      <Breadcrumbs items={[{ href: '/', label: 'Start' }, { href: '/branchen/', label: 'Branchen' }, { label: branche.data.name }]} />
+      <Breadcrumbs items={crumbs} />
       <div class="mt-5 flex flex-wrap items-center gap-4">
         <span class={`grid h-14 w-14 place-items-center rounded-2xl ring-1 ${ui.tile}`}>
           <Icon name={ui.icon} class="h-7 w-7" />

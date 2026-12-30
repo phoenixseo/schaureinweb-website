@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import Icon from '../../components/Icon.astro';
 import { aktiveEintraege, alleOrte } from '../../lib/data';
 import { landName } from '../../data/site';
+import { breadcrumbLd, collectionPageLd, itemListLd } from '../../lib/schema';
 
 const eintraege = await aktiveEintraege();
 const orte = await alleOrte();
@@ -21,7 +22,16 @@ for (const o of belegt) {
   reg.get(region)!.push(o);
 }
 ---
-<Base title="Orte – SchaureinWeb" description="Alle Orte im Verzeichnis von SchaureinWeb." active="orte">
+<Base
+  title="Orte – SchaureinWeb"
+  description="Alle Orte im Verzeichnis von SchaureinWeb."
+  active="orte"
+  schema={[
+    collectionPageLd({ path: '/orte/', name: 'Orte', description: 'Alle Orte im Verzeichnis von SchaureinWeb.' }),
+    itemListLd(belegt.map((o) => ({ href: `/orte/${o.id}/`, name: o.data.name }))),
+    breadcrumbLd([{ href: '/', label: 'Start' }, { label: 'Orte' }]),
+  ]}
+>
   <PageHeader kicker="Verzeichnis" title="Orte" lead="Städte, in denen das Verzeichnis Anbieter zeigt – gruppiert nach Region und Land." />
   <section class="mx-auto max-w-6xl px-5 py-10 md:py-14">
     {[...groups.entries()].map(([land, regs]) => (

@@ -3,8 +3,30 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Icon from '../../components/Icon.astro';
 import { apps, appBase } from '../../data/site';
+import { collectionPageLd } from '../../lib/schema';
 ---
-<Base title="Web-Apps – SchaureinWeb" description="Die praktischen Web-Apps von SchaureinWeb: Rechner, Generatoren und Helfer für den Alltag." active="apps">
+<Base
+  title="Web-Apps – SchaureinWeb"
+  description="Die praktischen Web-Apps von SchaureinWeb: Rechner, Generatoren und Helfer für den Alltag."
+  active="apps"
+  schema={[
+    collectionPageLd({
+      path: '/apps/',
+      name: 'Web-Apps',
+      description: 'Die praktischen Web-Apps von SchaureinWeb: Rechner, Generatoren und Helfer für den Alltag.',
+    }),
+    {
+      '@type': 'ItemList',
+      numberOfItems: apps.length,
+      itemListElement: apps.map((a, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: a.name,
+        url: `${appBase}${a.slug}/`,
+      })),
+    },
+  ]}
+>
   <PageHeader kicker="Web-Apps" title="Kleine Helfer für jeden Tag" lead="Neun Werkzeuge – vom Firmennamen-Generator bis zum Notenrechner. Sie öffnen sich in derselben Domain-Familie unter apps.schaureinweb.de." />
   <section class="mx-auto max-w-6xl px-5 py-10 md:py-14">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

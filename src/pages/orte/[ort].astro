@@ -5,6 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import { aktiveEintraege, alleOrte } from '../../lib/data';
 import { landName } from '../../data/site';
+import { breadcrumbLd, collectionPageLd, itemListLd } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const [orte, eintraege] = await Promise.all([alleOrte(), aktiveEintraege()]);
@@ -18,15 +19,25 @@ export async function getStaticPaths() {
 
 const { ort, eintraege } = Astro.props;
 const regionText = [ort.data.region, landName(ort.data.land)].filter(Boolean).join(', ');
+const crumbs = [{ href: '/', label: 'Start' }, { href: '/orte/', label: 'Orte' }, { label: ort.data.name }];
 ---
 <Base
   title={`${ort.data.name} – SchaureinWeb`}
   description={`Anbieter in ${ort.data.name}: ${eintraege.length} Einträge im Verzeichnis von SchaureinWeb.`}
   active="orte"
+  schema={[
+    collectionPageLd({
+      path: `/orte/${ort.id}/`,
+      name: ort.data.name,
+      description: `Anbieter in ${ort.data.name}: ${eintraege.length} Einträge im Verzeichnis von SchaureinWeb.`,
+    }),
+    itemListLd(eintraege.map((e) => ({ href: `/verzeichnis/${e.id}/`, name: e.data.name }))),
+    breadcrumbLd(crumbs),
+  ]}
 >
   <header class="border-b border-line bg-white">
     <div class="mx-auto max-w-6xl px-5 py-10 md:py-14">
-      <Breadcrumbs items={[{ href: '/', label: 'Start' }, { href: '/orte/', label: 'Orte' }, { label: ort.data.name }]} />
+      <Breadcrumbs items={crumbs} />
       <div class="mt-5 flex flex-wrap items-center gap-4">
         <span class="grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent-dark ring-1 ring-blue-200">
           <Icon name="pin" class="h-7 w-7" />

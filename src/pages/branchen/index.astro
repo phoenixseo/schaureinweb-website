@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import Icon from '../../components/Icon.astro';
 import { aktiveEintraege, alleBranchen } from '../../lib/data';
 import { getBranchUi } from '../../data/branchUi';
+import { breadcrumbLd, collectionPageLd, itemListLd } from '../../lib/schema';
 
 const eintraege = await aktiveEintraege();
 const branchen = await alleBranchen();
@@ -11,7 +12,16 @@ const count = new Map<string, number>();
 for (const e of eintraege) for (const b of e.data.branchen) count.set(b, (count.get(b) ?? 0) + 1);
 const list = branchen.filter((b) => (count.get(b.id) ?? 0) > 0);
 ---
-<Base title="Branchen – SchaureinWeb" description="Alle Branchen im Verzeichnis von SchaureinWeb." active="branchen">
+<Base
+  title="Branchen – SchaureinWeb"
+  description="Alle Branchen im Verzeichnis von SchaureinWeb."
+  active="branchen"
+  schema={[
+    collectionPageLd({ path: '/branchen/', name: 'Branchen', description: 'Alle Branchen im Verzeichnis von SchaureinWeb.' }),
+    itemListLd(list.map((b) => ({ href: `/branchen/${b.id}/`, name: b.data.name }))),
+    breadcrumbLd([{ href: '/', label: 'Start' }, { label: 'Branchen' }]),
+  ]}
+>
   <PageHeader kicker="Verzeichnis" title="Branchen" lead="Sechs Bereiche, in denen du Anbieter findest – von Gastronomie bis Handwerk." />
   <section class="mx-auto max-w-6xl px-5 py-10 md:py-14">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

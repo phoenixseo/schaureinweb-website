@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import EntryCard from '../../components/EntryCard.astro';
 import Icon from '../../components/Icon.astro';
 import { aktiveEintraege, alleBranchen, alleOrte } from '../../lib/data';
+import { breadcrumbLd, collectionPageLd, itemListLd } from '../../lib/schema';
 
 const eintraege = await aktiveEintraege();
 const branchen = await alleBranchen();
@@ -19,7 +20,16 @@ const suchText = (e: (typeof eintraege)[number]) =>
     ...e.data.tags,
   ].join(' ').toLowerCase();
 ---
-<Base title="Verzeichnis – SchaureinWeb" description="Alle Einträge im Verzeichnis von SchaureinWeb." active="verzeichnis">
+<Base
+  title="Verzeichnis – SchaureinWeb"
+  description="Alle Einträge im Verzeichnis von SchaureinWeb."
+  active="verzeichnis"
+  schema={[
+    collectionPageLd({ path: '/verzeichnis/', name: 'Alle Einträge', description: 'Alle Einträge im Verzeichnis von SchaureinWeb.' }),
+    itemListLd(eintraege.map((e) => ({ href: `/verzeichnis/${e.id}/`, name: e.data.name }))),
+    breadcrumbLd([{ href: '/', label: 'Start' }, { label: 'Verzeichnis' }]),
+  ]}
+>
   <PageHeader kicker="Verzeichnis" title="Alle Einträge" lead={`${eintraege.length} Anbieter nach Name sortiert. Suche nach Name, Branche oder Ort.`}>
     <div class="relative mt-6 max-w-xl">
       <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted">

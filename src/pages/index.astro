@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import EntryCard from '../components/EntryCard.astro';
 import Icon from '../components/Icon.astro';
 import { aktiveEintraege, alleBranchen, alleOrte } from '../lib/data';
-import { apps, appBase } from '../data/site';
+import { apps, appBase, siteUrl, siteDescription } from '../data/site';
+import { itemListLd } from '../lib/schema';
 import { getBranchUi } from '../data/branchUi';
 
 const eintraege = await aktiveEintraege();
@@ -21,7 +22,25 @@ const oList = orte.filter((o) => (oCount.get(o.id) ?? 0) > 0);
 const topApps = apps.slice(0, 4);
 const teaser = eintraege.slice(0, 6);
 ---
-<Base active="home">
+<Base
+  active="home"
+  schema={[
+    {
+      '@type': 'WebPage',
+      '@id': `${siteUrl}/#webpage`,
+      url: `${siteUrl}/`,
+      name: 'SchaureinWeb – Branchen und Orte',
+      description: siteDescription,
+      inLanguage: 'de',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      about: { '@id': `${siteUrl}/#organization` },
+    },
+    itemListLd([
+      ...bList.map((b) => ({ href: `/branchen/${b.id}/`, name: b.data.name })),
+      ...oList.map((o) => ({ href: `/orte/${o.id}/`, name: o.data.name })),
+    ]),
+  ]}
+>
   <section class="relative overflow-hidden bg-navy text-white">
     <div class="hero-grid absolute inset-0" aria-hidden="true"></div>
     <div class="absolute -right-24 -top-28 h-96 w-96 rounded-full bg-accent/30 blur-3xl" aria-hidden="true"></div>

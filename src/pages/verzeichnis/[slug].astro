@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import { sichtbareEintraege, alleBranchen, alleOrte } from '../../lib/data';
 import { landName, formatDatum } from '../../data/site';
 import { getBranchUi } from '../../data/branchUi';
+import { breadcrumbLd } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const all = await sichtbareEintraege();
@@ -29,9 +30,10 @@ const addressLines = [
   [ortData?.region, ortData?.land ? landName(ortData.land) : undefined].filter(Boolean).join(', '),
 ].filter((x): x is string => Boolean(x));
 
+const crumbs = [{ href: '/', label: 'Start' }, { href: '/verzeichnis/', label: 'Verzeichnis' }, { label: d.name }];
 const jsonld = {
-  '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': `${Astro.site?.href ?? 'https://schaureinweb.de/'}verzeichnis/${entry.id}/#localbusiness`,
   name: d.name,
   description: d.kurztext,
   ...(d.adresse && ortData
@@ -60,10 +62,11 @@ const jsonld = {
   description={d.kurztext}
   active="verzeichnis"
   noindex={d.status !== 'aktiv'}
+  schema={[jsonld, breadcrumbLd(crumbs)]}
 >
   <header class="border-b border-line bg-white">
     <div class="mx-auto max-w-6xl px-5 py-9 md:py-12">
-      <Breadcrumbs items={[{ href: '/', label: 'Start' }, { href: '/verzeichnis/', label: 'Verzeichnis' }, { label: d.name }]} />
+      <Breadcrumbs items={crumbs} />
       <div class="mt-5 flex flex-wrap items-center gap-5">
         {d.logo ? (
           <span class="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-sm">
@@ -153,5 +156,4 @@ const jsonld = {
       </div>
     </aside>
   </section>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 </Base>
